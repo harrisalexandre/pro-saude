@@ -318,4 +318,4 @@ A interface prioriza:
 
 ## Licença / uso
 
-Projeto educacional e institucional desenvolvido no contexto da CNA Ctrl Play / ProSaúde.
+Projeto educacional e institucional desenvolvido no contexto da CNA Ctrl Play / ProSaúde. 2026
