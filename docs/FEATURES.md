@@ -88,3 +88,5 @@ Memória funcional cumulativa do produto.
 3. Registrar trabalho relevante em `DAILY_WORK.md`.
 4. Registrar decisões duradouras em `DECISIONS.md`.
 5. Não usar este arquivo como changelog de correções triviais.
+
+- 30/11/2026: painel admin reorganizado com navegação, dashboard derivado de registros existentes, pesquisa, equipe e tema local por usuário. Histórico limitado a cadastros existentes; auditoria completa, edição de perfil, notificações e testes build/E2E pendentes. Sem mudanças de schema ou RLS.
