@@ -127,3 +127,5 @@ Feature crítica só é concluída quando houver implementação, validação t�
 - Policies atuais verificadas via leitura SQL: DELETE patients apenas admin; UPDATE patients admin/gestor sob condições; UPDATE esfs admin ou membro com acesso.
 - **Ainda pendente:** teste de build/CI, teste autenticado E2E por persona, revisão de Edge Function e fluxo de edição/desativação de doutores e gestão de contas Auth. Nenhuma operação destrutiva foi executada no banco de produção.
 - **Atenção:** a validação de vínculo doutor/ESF no frontend não substitui uma restrição no backend para operações administrativas; revisar enforcement no banco antes de considerar CRUD plenamente validado.
+
+- 30/11/2026: painel admin reorganizado com navegação, dashboard derivado de registros existentes, pesquisa, equipe e tema local por usuário. Histórico limitado a cadastros existentes; auditoria completa, edição de perfil, notificações e testes build/E2E pendentes. Sem mudanças de schema ou RLS.
