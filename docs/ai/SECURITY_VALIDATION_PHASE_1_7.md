@@ -30,3 +30,6 @@ Usuário confirmou 8/10 testes; cadastro de doutor e senha curta não executados
 
 ### Homologação administrativa — reteste
 Usuário confirmou cadastro de doutor e bloqueio de senha de sete caracteres após correção d05f4fbcc7e43dc210311f914937c931361f03c2. Bloco administrativo 10/10 aprovado por relato do usuário; bloqueio na interface não prova rejeição HTTP direta. Próximo bloco: gestores ESF A/B.
+
+### Homologação ESF — correções
+Relato de recarga ao trocar guia e tela branca. Auth deduplicado por identidade, callback diferido, estado reiniciado na troca de conta; proteção de renderização e erro explícito de perfil ausente. SQL confirmou vínculos sem perfis visíveis ao gestor; migration 20261206173418 permite leitura somente dos doutores da própria ESF por gestor ativo. Regressão SQL A/B/doutor aprovada, sem ampliar escrita. Build e reteste navegador pendentes.

@@ -1,0 +1,1 @@
+create policy "profiles manager own doctors select" on public.profiles for select to authenticated using (role='doctor' and exists (select 1 from public.esf_members m where m.user_id=profiles.id and m.role='doctor' and private.is_esf_manager(m.esf_id)));
