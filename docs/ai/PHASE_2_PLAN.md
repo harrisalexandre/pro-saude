@@ -72,3 +72,6 @@ Deploy 47697435743 aprovado. Migration 20261206202624 aplicada e versionada, zer
 
 ### 2.4.3 — Organização dos pacientes
 CI Patient validation 47697697238 e deploy 47697697322 aprovados. Sete verificações básicas em PostgreSQL isolado; CPF válido/duplicado e RLS ainda pendentes. Componente PatientDirectory compartilhado admin/gestor: métricas, busca, filtros situação/ESF/responsável e detalhes cadastrais. Admin mantém busca global e exclusão preexistente até 2.4.4; gestor sem exclusão. Sem mudanças de schema ou permissões. Build e teste navegador pendentes.
+
+### 2.4.4 — Status e permissões de pacientes
+Deploy 47697830419 aprovado. Migration 20261206203030 aplicada e versionada: revoga DELETE de pacientes para anon/authenticated/public, remove política DELETE, restringe INSERT/UPDATE a admin/gestor autorizado, exige paciente ativo para escrita clínica. SELECT preservado. Verificação de grants e ausência de política DELETE aprovada. Frontend substitui exclusão por desativação/reativação confirmada, também disponível ao gestor. Sem alteração de registros. Ressalva: política de atribuição existente exige ESF e doutor ativos para atualização, inclusive mudança de status; tratar casos de vínculo inativo na próxima rodada. Regressão DML, concorrência e build pendentes.
