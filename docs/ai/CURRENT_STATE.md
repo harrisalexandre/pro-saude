@@ -154,3 +154,7 @@ Feature crítica só é concluída quando houver implementação, validação t�
 ### 06/12/2026 — Fase 1.4, bloco 2
 
 SEG-002/003/004: migrations 20261206162947_phase_1_4_patient_esf_scope e 20261206163007_phase_1_4_patient_insert_returning aplicadas. Validação de doutor ativo e vínculo na criação/edição inclusive admin; created_by autenticado no INSERT; proteção de escopo para não-admin; UPDATE ESF somente admin/gestor. SELECT de pacientes usa dados da linha para suportar INSERT RETURNING. Doutor pode criar para si na própria ESF, não editar ESF. 20 cenários SQL com rollback passaram após correção de INSERT RETURNING. Pendentes SEG-005/008, regressão integrada, HTTP/UI/build. Fase 1.5 não iniciada.
+
+### 06/12/2026 — Fase 1.4, bloco 3
+
+SEG-005/008: migration 20261206163630_phase_1_4_private_helpers_policy_consolidation aplicada. Helpers can_access_esf/patient movidos para private, search_path vazio, validação de perfil ativo e papel/vínculo; dependências RLS preservadas. Políticas redundantes consolidadas, 22 políticas públicas restantes. Testes SQL transacionais: isolamento das seis personas em patients/medications/appointments, CRUD clínico próprio, bloqueio de INSERT alheio, reatribuição e revogação de acesso indireto, doutor inativo bloqueado. Security Advisor: apenas proteção de senha vazada pendente (fase 1.6). Performance Advisor sem alerta de políticas sobrepostas; quatro FKs sem índice e três índices sem uso registrados, não alterados. Pendentes homologação geral, HTTP/UI/build. Fase 1.5 não iniciada.
