@@ -15,6 +15,9 @@ export function handler(legacy = false) { return async (req: Request) => {
   if(!caller?.active) return json({error:"Usuário inativo"},403);
   if(legacy && caller.role!=="admin") return json({error:"Sem permissão."},403);
   if(!["admin","esf"].includes(caller.role)) return json({error:"Sem permissão."},403);
+  const {data:allowed,error:limitError}=await admin.rpc("consume_staff_registration_limit",{actor:user.id});
+  if(limitError || typeof allowed!=="boolean") return json({error:"Não foi possível verificar o limite de cadastros."},503);
+  if(!allowed) return new Response(JSON.stringify({error:"Limite de cadastros atingido. Tente novamente em cinco minutos."}),{status:429,headers:{...cors,"Content-Type":"application/json","Retry-After":"300"}});
   let body;
   try { body=await req.json(); } catch { return json({error:"JSON inválido."},400); }
   if(!body || typeof body!=="object" || Array.isArray(body)) return json({error:"Dados inválidos."},400);

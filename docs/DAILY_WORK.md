@@ -115,3 +115,7 @@ Homologação simulada do código recuperado do deploy manage-staff-user v4: 34/
 ### Fase 1.6 — Política de novas senhas
 
 Mínimo de 8 caracteres nos formulários de cadastro ESF/doutor e recuperação, e nas duas Edge Functions. Login e senhas existentes preservados. Usuário confirmou alterações parciais no painel sem especificar valores finais; não presumir configurações. Dependências, rate limiting administrativo e homologação real pendentes.
+
+### Fase 1.6 — Limite de cadastro administrativo
+
+Contador atômico por usuário em janela fixa de cinco minutos (20 tentativas), compartilhado entre endpoints, após autenticação e papel, antes de JSON e criação Auth. RPC security invoker exclusiva service_role, tabela privada com RLS. HTTP 429 e Retry-After 300; falha de contador retorna 503 sem cadastro. Teste SQL transacional aprovou 20 permissões, bloqueio da 21ª, isolamento, reinício e grants. HTTP real e concorrência não testados. Sem alterações no painel. Dependências pendentes.
