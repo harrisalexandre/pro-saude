@@ -166,3 +166,7 @@ Regressão transacional aprovada: RLS ativo e grants restritos nas seis tabelas;
 ### 06/12/2026 — Fase 1.5, bloco 2
 
 Edge Functions: validação de método, bearer, JSON, tipos, limites, e-mail, senha, UUID e ESF ativa antes de criar Auth; erros internos não retornados; autorização ativa e vínculo preservados; rollback da fase 1.3 mantido. Endpoint legado mantido exclusivamente admin, força kind doctor e exige ESF, usa mesmo código do principal. JWT habilitado. Deploy realizado; testes HTTP autenticados e regressão pendentes. Fase 1.6 não iniciada.
+
+### 06/12/2026 — Fase 1.5, bloco 3
+
+Homologação simulada do código recuperado do deploy manage-staff-user v4: 34/34 cenários aprovados, com dependências Auth/Postgres/Response simuladas e remoção das anotações TypeScript para execução JS. Cobertura: OPTIONS/GET, token ausente/inválido, perfil inativo, doutor e gestor no legado bloqueados, JSON/tipos/campos inválidos, ESF inválida/inativa/ausente, gestor fora da ESF, falhas de consulta, quatro cadastros legítimos, falhas de Auth/perfil/vínculo/ESF, rollback de nova ESF e falha de limpeza. Verificadas ausência de criação antes de validações, chamadas de limpeza esperadas e não exposição de mensagem interna simulada. Não é teste HTTP real nem typecheck Deno. Tentativa HTTP bloqueada por DNS no ambiente de execução; sem sessões autenticadas de homologação. Pendentes cadastro real nas novas versões, regressão HTTP e build; fase 1.5 implementada e validada em simulação, não integralmente homologada. Fase 1.6 não iniciada.
