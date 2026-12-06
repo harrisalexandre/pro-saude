@@ -232,3 +232,6 @@ Admin filtra pacientes sem doutor ou com doutor inativo; ambos painéis exibem r
 
 ### 2.3.5 — Regressão e otimização
 Migration 20261206201120 aplicada e versionada: cinco índices FK e consolidação de quatro políticas profiles em duas, mantendo predicados. Regressão rollback gestor: leitura própria 1, externa 0, edição própria 1, status bloqueado (4/4). Redistribuição efetiva anterior 3/3, total acumulado 37/37 verificações. Performance Advisor sem warnings ou FKs sem índice; seis índices ainda sem uso, preservados. Security Advisor anterior sem erros, proteção de senha vazada pendente e rate limit privado intencional. Preservação clínica com registros não vazios, concorrência e homologação ainda pendentes.
+
+### 2.3.5 — Validação técnica concluída no escopo testado
+41/41 verificações SQL, 3/3 concorrência isolada (run 47696442255), deploy 47696442300 aprovado. Zero registros temporários. Roteiro manual de 30 verificações em docs/ai/PHASE_2_3_HOMOLOGATION.md. 2.3.6 aguardando homologação; corrida com desativação de ESF não coberta.
