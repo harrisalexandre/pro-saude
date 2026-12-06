@@ -32,6 +32,9 @@ export function handler(legacy = false) { return async (req: Request) => {
   if(kind==="admin"){
    if(caller.role!=="admin") return json({error:"Sem permissão para cadastrar administradores."},403);
    esfId=null;
+  } else if(kind==="caregiver"){
+   if(caller.role!=="admin") return json({error:"Apenas o administrador pode cadastrar cuidadores."},403);
+   esfId=null;
   } else if(kind==="esf"){
    if(caller.role!=="admin") return json({error:"Apenas o administrador pode cadastrar ESFs."},403);
    if(!body.esf_name) return json({error:"Nome da ESF é obrigatório."},400);
@@ -59,8 +62,8 @@ export function handler(legacy = false) { return async (req: Request) => {
     if(pe) throw pe;
     const {error:me}=await admin.from("esf_members").insert({esf_id:esfId,user_id:uid,role:"manager"});
     if(me) throw me;
-   }else if(kind==="admin"){
-    const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:"admin",phone:body.phone||null,active:true});
+   }else if(kind==="admin"||kind==="caregiver"){
+    const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:kind,phone:body.phone||null,active:true});
     if(pe) throw pe;
    }else{
     const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:"doctor",phone:body.phone||null,active:true});
