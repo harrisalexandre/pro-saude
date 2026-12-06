@@ -119,3 +119,7 @@ Mínimo de 8 caracteres nos formulários de cadastro ESF/doutor e recuperação,
 ### Fase 1.6 — Limite de cadastro administrativo
 
 Contador atômico por usuário em janela fixa de cinco minutos (20 tentativas), compartilhado entre endpoints, após autenticação e papel, antes de JSON e criação Auth. RPC security invoker exclusiva service_role, tabela privada com RLS. HTTP 429 e Retry-After 300; falha de contador retorna 503 sem cadastro. Teste SQL transacional aprovou 20 permissões, bloqueio da 21ª, isolamento, reinício e grants. HTTP real e concorrência não testados. Sem alterações no painel. Dependências pendentes.
+
+### Fase 1.6 — SEG-013: auditoria CI
+
+Workflow dependency-audit.yml publicado em main (852f5d85fbeee388a1dbc2435a894207dbf082cc), Node 22, permissões contents:read, geração de lockfile quando ausente, npm ci --ignore-scripts, npm audit e npm run check, artefatos por sete dias. Consulta de runs inicialmente vazia; execução, lockfile versionado, diagnóstico e build ainda não confirmados. Nenhuma versão de dependência alterada. Fase 1.6 em andamento.
