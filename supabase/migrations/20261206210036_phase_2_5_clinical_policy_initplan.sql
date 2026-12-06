@@ -1,0 +1,2 @@
+alter policy "assigned staff manage medications" on public.medications with check (private.can_manage_medication(patient_id) and created_by=(select auth.uid()));
+alter policy "assigned staff create appointments" on public.appointments with check (private.can_write_clinical_patient(patient_id) and created_by=(select auth.uid()) and (status<>'completed' or private.can_manage_medication(patient_id)));

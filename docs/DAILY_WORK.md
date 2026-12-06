@@ -289,3 +289,6 @@ Deploy consultas 47700656386 aprovado. ClinicalAgenda integrado ao menu admin e 
 
 ### 2.5.6 — Integridade de estados
 Deploy agenda 47700844152 aprovado. Migration 20261206205858 impõe INSERT scheduled, transições scheduled→confirmed/completed/cancelled, confirmed→completed/cancelled, estados finais somente leitura para authenticated; realização exclusiva doutor responsável. SQL rollback doutor 7/7: horários válidos, duplicidade negada, estado inicial inválido negado, confirmação, reversão negada, realização, edição final negada. Advisor sem novos achados. Decisão: estados finais imutáveis via cliente; manutenção privilegiada não abrangida. Pendentes admin, isolamento, concorrência de autorização, REST agenda e homologação.
+
+### 2.5.6 — Regressão administrativa e isolamento
+SQL rollback admin 6/6 (medicamento negado, agendar, confirmar, realização negada, cancelar, reabrir negado). Após migration 20261206210036, doutor A1 cria medicamento e consulta temporários; doutor B1 não vê ambos (2/2). Total acumulado 34 verificações. Performance Advisor dois WARN initplan corrigidos, seis INFO índices preservados. Pendentes isolamento intra-ESF, concorrência e REST agenda; sem homologação manual.
