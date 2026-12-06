@@ -47,3 +47,6 @@ Suíte PostgreSQL 15 descartável aplica as duas migrations reais de bloqueio, s
 
 ### 2.5.6 — Resultado CI e preparação de homologação
 CI 47715662266 e deploy 47715662282 aprovados; 16 corridas INSERT, total 66 verificações. Conferidas FKs reais da agenda, explicitadas no select, corrigidas chaves React duplicadas. Roteiro PHASE_2_5_HOMOLOGATION.md criado. REST autenticado e homologação ainda pendentes; UPDATE concorrente e vínculo do doutor indicado permanecem ressalvas. Novo build pendente.
+
+### Encerramento 2.5 e início 2.6
+Deploy 47715881354 aprovado. Responsável dispensou homologação manual (21 itens), assumida para continuidade, não executada nem contabilizada. 66 verificações técnicas aprovadas. REST autenticado, UPDATE concorrente, vínculo concorrente do doutor indicado e revisão pré-produção permanecem ressalvas não verificadas. Encerramento administrativo, não autorização de produção. 2.6.1 iniciada com propostas em PHASE_2_6_PLAN.md, aguardando aprovação explícita das regras de acesso. Sem alteração funcional ou de banco.

@@ -8,7 +8,7 @@ Banco consultado: seis tabelas públicas profiles, esfs, esf_members, patients, 
 - [x] 2.2 CRUD administrativo: preservar layout, melhorar estados/erros e edição de perfil; definir gestão de administradores, proteção do último admin, histórico real e operações de desativação antes de implementar; não conceder poderes novos implicitamente.
 - [x] 2.3 ESFs/doutores: edição, status, vínculos e filtros; decidir efeitos da desativação/transferência e cardinalidade; gestor não ganha edição de doutor sem decisão explícita.
 - [x] 2.4 Pacientes: detalhes, edição, status, atribuição, validações, filtros, estados de consulta; definir exclusão/retensão clínica e manter escopo RLS.
-- [ ] 2.5 Medicamentos/consultas: CRUD autorizado, horários e estados, sem inferir dados clínicos; validar vínculo de doutor e paciente.
+- [x] 2.5 Medicamentos/consultas: CRUD autorizado, horários e estados, sem inferir dados clínicos; validar vínculo de doutor e paciente.
 - [ ] 2.6 Família/cuidador: identidade, convite, consentimento, revogação e escopo explícito; novos contratos e migrations aprovados.
 - [ ] 2.7 Idoso: acesso simples, próximos medicamentos, tomada, consultas, responsável, acessibilidade; depende de identidade e vínculos.
 - [ ] 2.8 SOS/notificações: contatos e alertas reais, estados e entrega, sem promessa de emergência; localização somente se aprovada.
@@ -99,3 +99,6 @@ CI 47699223134 aprovado (12 cenários concorrentes com migration real em schema 
 
 ### 2.5.1 — Permissões clínicas aprovadas e implementação inicial
 Responsável aprovou matriz: admin/gestor leitura medicamentos, doutor responsável cadastro/edição/desativação; todos no escopo agendam/reagendam/confirmam/cancelam consultas, somente doutor responsável registra realização; sem exclusão permanente via cliente. Migration 20261206204641 aplicada: RLS medicamentos, autoria INSERT, identidade imutável UPDATE, bloqueio DELETE ambos, guard status completed. SQL rollback 8 verificações aprovadas gestor/doutor. Pendentes: regressão admin e isolamento, validação doctor_id consulta, transições e concorrência de autorização, interface, horários. Guard também restringe reversão de completed ao doutor; não impede demais edições de consulta concluída. Sem dados permanentes criados.
+
+### Encerramento 2.5 e início 2.6
+Deploy 47715881354 aprovado. Responsável dispensou homologação manual (21 itens), assumida para continuidade, não executada nem contabilizada. 66 verificações técnicas aprovadas. REST autenticado, UPDATE concorrente, vínculo concorrente do doutor indicado e revisão pré-produção permanecem ressalvas não verificadas. Encerramento administrativo, não autorização de produção. 2.6.1 iniciada com propostas em PHASE_2_6_PLAN.md, aguardando aprovação explícita das regras de acesso. Sem alteração funcional ou de banco.
