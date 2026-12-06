@@ -5,8 +5,8 @@ Entry/Landing/App/main: entrada pública, Auth, recuperação, seleção por per
 Banco consultado: seis tabelas públicas profiles, esfs, esf_members, patients, medications, appointments; 23 policies (4 em cada uma das cinco últimas tabelas e 3 em profiles). Medicamentos e consultas têm modelo e policies CRUD, sem interface clínica no App. Nenhuma tabela pública de cuidador, tomada, SOS ou notificação; novos contratos exigem aprovação e RLS. Operações privilegiadas continuam nas Edge Functions. 
 ## Etapas e critérios
 - [x] 2.1 Revisão: código, schema, policies e documentação inventariados; plano registrado.
-- [ ] 2.2 CRUD administrativo: preservar layout, melhorar estados/erros e edição de perfil; definir gestão de administradores, proteção do último admin, histórico real e operações de desativação antes de implementar; não conceder poderes novos implicitamente.
-- [ ] 2.3 ESFs/doutores: edição, status, vínculos e filtros; decidir efeitos da desativação/transferência e cardinalidade; gestor não ganha edição de doutor sem decisão explícita.
+- [x] 2.2 CRUD administrativo: preservar layout, melhorar estados/erros e edição de perfil; definir gestão de administradores, proteção do último admin, histórico real e operações de desativação antes de implementar; não conceder poderes novos implicitamente.
+- [x] 2.3 ESFs/doutores: edição, status, vínculos e filtros; decidir efeitos da desativação/transferência e cardinalidade; gestor não ganha edição de doutor sem decisão explícita.
 - [ ] 2.4 Pacientes: detalhes, edição, status, atribuição, validações, filtros, estados de consulta; definir exclusão/retensão clínica e manter escopo RLS.
 - [ ] 2.5 Medicamentos/consultas: CRUD autorizado, horários e estados, sem inferir dados clínicos; validar vínculo de doutor e paciente.
 - [ ] 2.6 Família/cuidador: identidade, convite, consentimento, revogação e escopo explícito; novos contratos e migrations aprovados.
@@ -60,3 +60,6 @@ Migration 20261206201120 aplicada e versionada: cinco índices FK e consolidaç�
 
 ### 2.3.5 — Validação técnica concluída no escopo testado
 41/41 verificações SQL, 3/3 concorrência isolada (run 47696442255), deploy 47696442300 aprovado. Zero registros temporários. Roteiro manual de 30 verificações em docs/ai/PHASE_2_3_HOMOLOGATION.md. 2.3.6 aguardando homologação; corrida com desativação de ESF não coberta.
+
+### Encerramento 2.3 e início 2.4
+Por decisão explícita do responsável, os 30 testes manuais 2.3 foram dispensados por falta de tempo; não executados nem contabilizados como evidência. Encerramento administrativo com 44 verificações técnicas aprovadas e ressalvas anteriores. 2.4 iniciada: revisão de App.jsx confirma cadastro/edição/status/atribuição existentes, exclusão admin existente, DoctorPanel somente leitura sem tratamento de erro/loading. Próximos passos: detalhes e filtros, estados de consulta, validação cadastral, regressão. Exclusão/retensão e efeitos do status paciente aguardam decisão explícita; não ampliar permissões. Não autoriza produção.

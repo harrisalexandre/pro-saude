@@ -235,3 +235,6 @@ Migration 20261206201120 aplicada e versionada: cinco índices FK e consolidaç�
 
 ### 2.3.5 — Validação técnica concluída no escopo testado
 41/41 verificações SQL, 3/3 concorrência isolada (run 47696442255), deploy 47696442300 aprovado. Zero registros temporários. Roteiro manual de 30 verificações em docs/ai/PHASE_2_3_HOMOLOGATION.md. 2.3.6 aguardando homologação; corrida com desativação de ESF não coberta.
+
+### Encerramento 2.3 e início 2.4
+Por decisão explícita do responsável, os 30 testes manuais 2.3 foram dispensados por falta de tempo; não executados nem contabilizados como evidência. Encerramento administrativo com 44 verificações técnicas aprovadas e ressalvas anteriores. 2.4 iniciada: revisão de App.jsx confirma cadastro/edição/status/atribuição existentes, exclusão admin existente, DoctorPanel somente leitura sem tratamento de erro/loading. Próximos passos: detalhes e filtros, estados de consulta, validação cadastral, regressão. Exclusão/retensão e efeitos do status paciente aguardam decisão explícita; não ampliar permissões. Não autoriza produção.

@@ -38,3 +38,6 @@ Usar exclusivamente contas e unidades HOMOL-A/B e pacientes fictícios. Anotar a
 30. Doutor B não vê pacientes da ESF A.
 ## Encerramento
 Aguardar resultados manuais; não avançar 2.4 antes de homologação ou decisão explícita. Corrida com desativação da unidade não coberta; pendências anteriores de Auth e auditoria permanecem.
+
+### Encerramento 2.3 e início 2.4
+Por decisão explícita do responsável, os 30 testes manuais 2.3 foram dispensados por falta de tempo; não executados nem contabilizados como evidência. Encerramento administrativo com 44 verificações técnicas aprovadas e ressalvas anteriores. 2.4 iniciada: revisão de App.jsx confirma cadastro/edição/status/atribuição existentes, exclusão admin existente, DoctorPanel somente leitura sem tratamento de erro/loading. Próximos passos: detalhes e filtros, estados de consulta, validação cadastral, regressão. Exclusão/retensão e efeitos do status paciente aguardam decisão explícita; não ampliar permissões. Não autoriza produção.
