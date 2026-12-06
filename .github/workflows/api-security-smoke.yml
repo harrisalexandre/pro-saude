@@ -1,0 +1,30 @@
+name: API security smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/api-security-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Reject unauthenticated and invalid-token requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://vohmmqexaopbmtgycgdt.supabase.co
+          for fn in manage-staff-user admin-create-doctor; do
+            for mode in anonymous invalid; do
+              headers=()
+              if [[ "$mode" == invalid ]]; then headers=(-H 'Authorization: Bearer invalid-test-token'); fi
+              status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' -X POST -H 'Content-Type: application/json' "${headers[@]}" --data '{}' "$base/functions/v1/$fn")
+              echo "$fn $mode HTTP $status"
+              [[ "$status" == 401 || "$status" == 403 ]]
+            done
+          done
+          status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' "$base/rest/v1/patients?select=id&limit=1")
+          echo "REST without credentials HTTP $status"
+          [[ "$status" == 401 || "$status" == 403 ]]

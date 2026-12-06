@@ -169,3 +169,6 @@ Usuário confirmou 16/16 testes manuais: login/sessão 7/7 e recuperação 9/9, 
 
 ### Bloco 5 — regressão técnica
 Dois testes transacionais SQL com rollback concluídos: grants anon, elevação de role, leitura/alteração entre ESFs, alteração de vínculo, exclusão pelo gestor e acesso clínico de doutor inativo bloqueados. Funções implantadas manage-staff-user v6 e admin-create-doctor v5 ativas com JWT obrigatório; revisão de código confirma validações e rollback. Cadastro legítimo da função principal confirmado nos blocos admin/gestor. Tentativa HTTP sem autenticação via curl falhou na resolução DNS (nenhum status HTTP). HTTP direto, token inválido, legado, falhas induzidas e concorrência permanecem pendentes; não declarar homologação integral. Sem mudanças no banco ou código de aplicação.
+
+### Smoke HTTP automatizado
+Workflow api-security-smoke.yml criado para cinco verificações HTTP sem credenciais: duas funções, ausência de token e token inválido, e REST patients sem chave. Apenas payload vazio, sem dados pessoais, sem secrets e sem operações válidas de cadastro. Aceita exclusivamente 401/403; execução pendente. Não cobre sessão autenticada, rollback ou concorrência.
