@@ -7,7 +7,7 @@ Banco consultado: seis tabelas públicas profiles, esfs, esf_members, patients, 
 - [x] 2.1 Revisão: código, schema, policies e documentação inventariados; plano registrado.
 - [x] 2.2 CRUD administrativo: preservar layout, melhorar estados/erros e edição de perfil; definir gestão de administradores, proteção do último admin, histórico real e operações de desativação antes de implementar; não conceder poderes novos implicitamente.
 - [x] 2.3 ESFs/doutores: edição, status, vínculos e filtros; decidir efeitos da desativação/transferência e cardinalidade; gestor não ganha edição de doutor sem decisão explícita.
-- [ ] 2.4 Pacientes: detalhes, edição, status, atribuição, validações, filtros, estados de consulta; definir exclusão/retensão clínica e manter escopo RLS.
+- [x] 2.4 Pacientes: detalhes, edição, status, atribuição, validações, filtros, estados de consulta; definir exclusão/retensão clínica e manter escopo RLS.
 - [ ] 2.5 Medicamentos/consultas: CRUD autorizado, horários e estados, sem inferir dados clínicos; validar vínculo de doutor e paciente.
 - [ ] 2.6 Família/cuidador: identidade, convite, consentimento, revogação e escopo explícito; novos contratos e migrations aprovados.
 - [ ] 2.7 Idoso: acesso simples, próximos medicamentos, tomada, consultas, responsável, acessibilidade; depende de identidade e vínculos.
@@ -93,3 +93,6 @@ CI Patient concurrency criado em PostgreSQL descartável: protótipo de trigger 
 
 ### 2.4.6 — Proteção transacional
 Protótipo CI 47698993593 aprovado. Migration 20261206204111 aplicada e versionada: trigger privado em medicamentos e consultas bloqueia linha do paciente FOR SHARE e exige ativo, incluindo origem/destino em UPDATE, sem alterar RLS. Aplica-se também a manutenção privilegiada; exclusão em cascata pode exigir procedimento específico futuro. SQL rollback gestor: INSERT ambos, UPDATE medicamento, DELETE consulta ativos e INSERT inativo negado, aprovados. Advisor sem novos achados. CI agora aplica migration real em schema mínimo e testa 12 corridas, sem RLS; resultado pendente. Homologação manual pendente.
+
+### Encerramento 2.4 e início 2.5
+CI 47699223134 aprovado (12 cenários concorrentes com migration real em schema reduzido, sem RLS); deploy 47699223146 aprovado. Responsável dispensou 20 verificações manuais; não executadas nem contabilizadas. Encerramento administrativo 2.4 com ressalvas de escopo, não autoriza produção. 2.5.1 iniciada: App sem interface de medicamentos/consultas; regras existentes em BUSINESS_RULES. Definir permissões clínicas, horários, cancelamento e retenção antes de implementar novas regras. Sem mudanças funcionais.

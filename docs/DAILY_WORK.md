@@ -268,3 +268,6 @@ CI Patient concurrency criado em PostgreSQL descartável: protótipo de trigger 
 
 ### 2.4.6 — Proteção transacional
 Protótipo CI 47698993593 aprovado. Migration 20261206204111 aplicada e versionada: trigger privado em medicamentos e consultas bloqueia linha do paciente FOR SHARE e exige ativo, incluindo origem/destino em UPDATE, sem alterar RLS. Aplica-se também a manutenção privilegiada; exclusão em cascata pode exigir procedimento específico futuro. SQL rollback gestor: INSERT ambos, UPDATE medicamento, DELETE consulta ativos e INSERT inativo negado, aprovados. Advisor sem novos achados. CI agora aplica migration real em schema mínimo e testa 12 corridas, sem RLS; resultado pendente. Homologação manual pendente.
+
+### Encerramento 2.4 e início 2.5
+CI 47699223134 aprovado (12 cenários concorrentes com migration real em schema reduzido, sem RLS); deploy 47699223146 aprovado. Responsável dispensou 20 verificações manuais; não executadas nem contabilizadas. Encerramento administrativo 2.4 com ressalvas de escopo, não autoriza produção. 2.5.1 iniciada: App sem interface de medicamentos/consultas; regras existentes em BUSINESS_RULES. Definir permissões clínicas, horários, cancelamento e retenção antes de implementar novas regras. Sem mudanças funcionais.
