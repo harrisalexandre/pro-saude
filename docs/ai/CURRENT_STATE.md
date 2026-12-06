@@ -363,3 +363,6 @@ Migration 20261206231917: trigger existente agora bloqueia FOR SHARE paciente, p
 
 ### 2.5.6 — CI concorrência de autorização
 Suíte PostgreSQL 15 descartável aplica as duas migrations reais de bloqueio, schema mínimo e auth.uid simulado; 16 cenários de INSERT, duas tabelas, quatro revogações, duas ordens. Sem RLS real, sem UPDATE concorrente, sem dados reais. Resultado CI pendente. REST e homologação pendentes.
+
+### 2.5.6 — Resultado CI e preparação de homologação
+CI 47715662266 e deploy 47715662282 aprovados; 16 corridas INSERT, total 66 verificações. Conferidas FKs reais da agenda, explicitadas no select, corrigidas chaves React duplicadas. Roteiro PHASE_2_5_HOMOLOGATION.md criado. REST autenticado e homologação ainda pendentes; UPDATE concorrente e vínculo do doutor indicado permanecem ressalvas. Novo build pendente.
