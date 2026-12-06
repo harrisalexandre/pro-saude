@@ -334,3 +334,6 @@ Migration 20261206234304 publica RPCs invoker manage_caregiver_link e list_careg
 
 ### 2.6.3 — Cadastro e interface administrativa
 Cadastro caregiver restrito ao admin, sem membership ESF; gestor cria vínculo por UUID fornecido pelo admin. Interface admin/gestor cria, autoriza e revoga via RPC. Cadastro usa senha inicial e confirmação administrativa de e-mail existente (não verifica posse real); somente demonstração com dados fictícios. Aceite/painel cuidador pendentes. Build e deploy Edge pendentes.
+
+### 2.6.3/2.6.4 — Painel e aceite/revogação
+Deploy anterior 47718044087 e regressão 47718044173 aprovados. Rota caregiver usa Shell, lista RPC própria, seleção de vínculos ativos, aceite/recusa de convites autorizados e revogação própria, atualização e estados de erro. Sem acesso clínico. Convites internos, sem entrega por e-mail ou verificação de titularidade; demonstração fictícia. Build e homologação manual do novo painel pendentes. Próximo: RPCs clínicas mínimas e visualização de medicamentos/consultas.
