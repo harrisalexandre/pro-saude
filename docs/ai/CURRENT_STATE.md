@@ -210,3 +210,6 @@ Relato de recarga ao trocar guia e tela branca. Auth deduplicado por identidade,
 
 ### Homologação ESF — segundo ajuste de sessão
 Usuário confirmou painel Gestor A visível, mas relatou loading ao alternar guias. Deploy 47679953204 aprovado. Removida inicialização concorrente getSession/onAuthStateChange; INITIAL_SESSION como fonte inicial, eventos TOKEN_REFRESHED/USER_UPDATED não remontam painel, deduplicação por identidade e cancelamento de callback pendente. Troca de identidade limpa perfil anterior. Edição de doutores por gestor não autorizada; menu lateral ESF originalmente sem navegação, preservado. Matriz: gestor pode ler perfis de doutores vinculados à própria ESF desde migration 20261206173418, sem UPDATE adicional. Reteste navegador pendente; não confirmado se relato ocorreu com bundle atualizado.
+
+### Correção de regressão de renderização
+Identificada expressão profile.full_(name...) introduzida por substituição anterior em Shell; corrigida para profile.full_name com fallback e Row protegido contra nome ausente. Error boundary passa a oferecer logout local via Supabase e retorno ao login, com erro explícito em falha. Build anterior aprovado mas não detectou erro runtime. Novo deploy e reteste pendentes.
