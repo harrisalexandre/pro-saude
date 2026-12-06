@@ -309,3 +309,6 @@ CI Patient validation 47697697238 e deploy 47697697322 aprovados. Sete verifica�
 
 ### 2.4.4 — Status e permissões de pacientes
 Deploy 47697830419 aprovado. Migration 20261206203030 aplicada e versionada: revoga DELETE de pacientes para anon/authenticated/public, remove política DELETE, restringe INSERT/UPDATE a admin/gestor autorizado, exige paciente ativo para escrita clínica. SELECT preservado. Verificação de grants e ausência de política DELETE aprovada. Frontend substitui exclusão por desativação/reativação confirmada, também disponível ao gestor. Sem alteração de registros. Ressalva: política de atribuição existente exige ESF e doutor ativos para atualização, inclusive mudança de status; tratar casos de vínculo inativo na próxima rodada. Regressão DML, concorrência e build pendentes.
+
+### 2.4.4/2.4.5 — Continuidade e painel médico
+Deploy 47698124257 aprovado. Migration 20261206203213 preserva vínculos existentes em atualização, valida alterações de vínculo, protege identidade e impede reativação em ESF inativa. Doutor utiliza diretório compartilhado somente leitura com busca, filtros, detalhes, métricas, carregamento e erro com retry. Sem alteração de registros. Testes DML e build pendentes.
