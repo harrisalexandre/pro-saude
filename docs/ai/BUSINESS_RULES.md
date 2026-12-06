@@ -74,3 +74,6 @@ SOS é alerta/comunicação. Até existir backend real, não prometer chamada au
 4. `service_role` nunca vai para o frontend.
 5. Login não deve revelar se um e-mail existe.
 6. Lockout local é complementar, não segurança definitiva.
+
+### 2.3 — Regras aprovadas e início
+Usuário aprovou avanço com ressalvas técnicas 2.2 e regras: ESF inativa bloqueia novas operações, preserva registros; reativação não reativa contas individuais; doutor inativo perde acesso, preserva histórico; transferência exige resolução prévia de pacientes; sem exclusão permanente ESF/doutor; vínculo profissional único por enquanto; gestor edita somente nome/telefone de doutor da própria ESF, sem status/transferência/papel. Implementação dessas regras de autorização ainda pendente. 2.3.1 frontend: métricas ESF, filtro status, busca código/telefone, detalhes e contagem de vínculos, edição cadastral sem alterar status. Sem migration ou alteração de dados. Build e homologação pendentes. Ressalvas 2.2: concorrência, autoria serviço, retenção definitiva antes de dados reais; sem exclusão automática durante homologação.
