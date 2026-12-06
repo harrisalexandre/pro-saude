@@ -187,3 +187,6 @@ Publicado docs/ai/AUTHENTICATED_HTTP_TESTS.md para execução com sessão existe
 
 ### Homologação HTTP autenticada — resultado
 Evidência visual fornecida pelo usuário: Doutor A1 manage-staff-user 403, admin-create-doctor 403, RPC consume_staff_registration_limit 403; Gestor A respectivamente 400, 403, 403. Seis resultados esperados aprovados. Total contabilizado 83/83 (57 interface, 11 HTTP, 15 simulações), além de regressões SQL e concorrência isolada. Fase 1.7: validação de homologação executada com ressalvas; 13/15 achados implementados, SEG-006 e SEG-014 parciais. Permanecem pendentes cadastro cruzado HTTP com payload válido, HTTP 429 integrado, rollback integrado real, revisão final Auth e requisitos pré-produção. Não autoriza uso de dados reais. Recomenda-se encerramento administrativo condicionado à aceitação explícita das ressalvas e retomada do desenvolvimento funcional. Nenhuma alteração funcional.
+
+### Fase 2 — 2.1 concluída
+Usuário aprovou encerramento administrativo da Fase 1 com ressalvas e início da Fase 2. Inventário estático de App/Entry/Landing/main, schema e policies realizado. Plano e checklist em docs/ai/PHASE_2_PLAN.md. Próxima etapa 2.2; sem alteração funcional ou de dados. Pendências pré-produção da Fase 1 permanecem.

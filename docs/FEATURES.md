@@ -22,7 +22,7 @@ Memória funcional cumulativa do produto.
 - `✅` Normalização de e-mail.
 - `✅` Mensagem genérica de credenciais inválidas.
 - `🟡` Lockout local como camada complementar.
-- `🟡` Recuperação de senha implementada no frontend; falta validar e-mail, redirects e fluxo ponta a ponta.
+- `✅` Recuperação de senha homologada manualmente (9 cenários).
 - `⏳` Rate limiting/CAPTCHA.
 
 ## Administração
@@ -46,7 +46,7 @@ Memória funcional cumulativa do produto.
 
 ## Pacientes
 - `✅` Modelo de dados.
-- `🟡` Cadastro administrativo em evolução.
+- `✅` Cadastro e edição por admin/gestor homologados; reatribuição validada.
 - `⏳` CRUD completo.
 - `⏳` Experiência real da pessoa idosa.
 
@@ -90,3 +90,5 @@ Memória funcional cumulativa do produto.
 5. Não usar este arquivo como changelog de correções triviais.
 
 - 30/11/2026: painel admin reorganizado com navegação, dashboard derivado de registros existentes, pesquisa, equipe e tema local por usuário. Histórico limitado a cadastros existentes; auditoria completa, edição de perfil, notificações e testes build/E2E pendentes. Sem mudanças de schema ou RLS.
+
+- 06/12/2026: cadastro de doutor pelo admin restaurado e homologado; edição ESF disponível; painel doutor permanece somente leitura; rate limit administrativo implementado. Auditoria Fase 1 encerrada com ressalvas.

@@ -1,0 +1,17 @@
+# Fase 2 — Plano funcional e inventário 2.1
+Fase 1 encerrada administrativamente com ressalvas aceitas; não autoriza produção/dados reais. Ver SECURITY_VALIDATION_PHASE_1_7.md.
+## Inventário verificado
+Entry/Landing/App/main: entrada pública, Auth, recuperação, seleção por perfil, error boundary. Admin: dashboard, busca, ESF criar/editar, doutor criar/listar, paciente criar/editar/excluir, histórico parcial, configurações com tema local e equipe somente leitura. Gestor: própria ESF, lista/criação de doutores, lista/criação/edição de pacientes; sem edição de doutores ou exclusão de pacientes. Doutor: lista somente, erro de consulta tratado como vazio e sem loading. App concentra consultas e mutações diretamente; extrair serviços incrementalmente quando necessário, sem reescrita geral.
+Banco consultado: seis tabelas públicas profiles, esfs, esf_members, patients, medications, appointments; 23 policies (4 em cada uma das cinco últimas tabelas e 3 em profiles). Medicamentos e consultas têm modelo e policies CRUD, sem interface clínica no App. Nenhuma tabela pública de cuidador, tomada, SOS ou notificação; novos contratos exigem aprovação e RLS. Operações privilegiadas continuam nas Edge Functions. 
+## Etapas e critérios
+- [x] 2.1 Revisão: código, schema, policies e documentação inventariados; plano registrado.
+- [ ] 2.2 CRUD administrativo: preservar layout, melhorar estados/erros e edição de perfil; definir gestão de administradores, proteção do último admin, histórico real e operações de desativação antes de implementar; não conceder poderes novos implicitamente.
+- [ ] 2.3 ESFs/doutores: edição, status, vínculos e filtros; decidir efeitos da desativação/transferência e cardinalidade; gestor não ganha edição de doutor sem decisão explícita.
+- [ ] 2.4 Pacientes: detalhes, edição, status, atribuição, validações, filtros, estados de consulta; definir exclusão/retensão clínica e manter escopo RLS.
+- [ ] 2.5 Medicamentos/consultas: CRUD autorizado, horários e estados, sem inferir dados clínicos; validar vínculo de doutor e paciente.
+- [ ] 2.6 Família/cuidador: identidade, convite, consentimento, revogação e escopo explícito; novos contratos e migrations aprovados.
+- [ ] 2.7 Idoso: acesso simples, próximos medicamentos, tomada, consultas, responsável, acessibilidade; depende de identidade e vínculos.
+- [ ] 2.8 SOS/notificações: contatos e alertas reais, estados e entrega, sem promessa de emergência; localização somente se aprovada.
+- [ ] 2.9 Integração: regressões por persona, RLS, desktop/mobile, acessibilidade, segurança e requisitos pré-produção.
+## Pendências técnicas
+DoctorPanel ignora error; métricas ESF podem exibir zero após falha; Admin mapeia apenas primeiro vínculo de doutor; histórico não é auditoria; status ESF não tem controle no formulário de edição; não ampliar permissões nem apagar dados para corrigir. Revisão estática, sem novo teste funcional ou alteração de schema nesta etapa. Checklist deve acompanhar cada resposta de desenvolvimento.
