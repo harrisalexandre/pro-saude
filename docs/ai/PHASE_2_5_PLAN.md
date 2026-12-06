@@ -14,3 +14,6 @@ Admin e gestor consultam registros no escopo; doutor responsável gerencia medic
 
 ### 2.5.1 — Permissões clínicas aprovadas e implementação inicial
 Responsável aprovou matriz: admin/gestor leitura medicamentos, doutor responsável cadastro/edição/desativação; todos no escopo agendam/reagendam/confirmam/cancelam consultas, somente doutor responsável registra realização; sem exclusão permanente via cliente. Migration 20261206204641 aplicada: RLS medicamentos, autoria INSERT, identidade imutável UPDATE, bloqueio DELETE ambos, guard status completed. SQL rollback 8 verificações aprovadas gestor/doutor. Pendentes: regressão admin e isolamento, validação doctor_id consulta, transições e concorrência de autorização, interface, horários. Guard também restringe reversão de completed ao doutor; não impede demais edições de consulta concluída. Sem dados permanentes criados.
+
+### 2.5.2 — Interface inicial de medicamentos
+MedicationList integrado aos detalhes do paciente nos três painéis. Leitura, filtro ativo/inativo, cadastro, edição e desativação confirmada pelo doutor responsável, retorno de mutação verificado, erro/loading/retry. Sem exclusão, sem alteração de horários existentes, sem inferência de dose. Horários e validação backend adicional na próxima subetapa. Build e homologação pendentes. Sem migration nesta rodada.
