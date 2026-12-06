@@ -1,9 +1,8 @@
-create table patients(id integer primary key,active boolean not null);
-create table medications(id integer primary key,patient_id integer references patients);
-insert into patients values(1,true);
-create function check_active() returns trigger language plpgsql as $$ begin
-perform 1 from patients where id=new.patient_id and active for share;
-if not found then raise exception 'inactive patient' using errcode='23514'; end if;
-return new;
-end $$;
-create trigger check_active before insert on medications for each row execute function check_active();
+create schema private;
+create role anon;
+create role authenticated;
+create table public.patients(id uuid primary key,active boolean not null);
+create table public.medications(id integer primary key,patient_id uuid references public.patients);
+create table public.appointments(id integer primary key,patient_id uuid references public.patients);
+insert into public.patients values('00000000-0000-4000-8000-000000000001',true);
+\i supabase/migrations/20261206204111_phase_2_4_serialize_clinical_patient_writes.sql

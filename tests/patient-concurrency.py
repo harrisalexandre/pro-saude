@@ -11,14 +11,18 @@ def race(first,second,success):
         else: raise AssertionError('first transaction not ready')
         r=run(second)
         assert (r.returncode==0)==success,r
-        if not success: assert 'inactive patient' in r.stderr,r
+        if not success: assert 'Clinical write requires active patient' in r.stderr,r
         assert p.wait(timeout=15)==0,p.communicate()
     finally:
         if p.poll() is None: p.kill();p.wait()
-race("update patients set active=false where id=1","insert into medications values(1,1)",False)
-assert run("select count(*) from medications").stdout.strip()=='0'
-assert run("update patients set active=true").returncode==0
-race("insert into medications values(1,1)","update patients set active=false where id=1",True)
-assert run("select count(*) from medications").stdout.strip()=='1'
-assert run("select active from patients").stdout.strip()=='f'
-print('PASS: deactivation first and clinical insertion first')
+pid="'00000000-0000-4000-8000-000000000001'"
+for table in ['medications','appointments']:
+    for operation in ['insert','update','delete']:
+        assert run(f"update patients set active=true; delete from {table}").returncode==0
+        if operation!='insert': assert run(f"insert into {table} values(1,{pid})").returncode==0
+        action={'insert':f"insert into {table} values(1,{pid})",'update':f"update {table} set id=2 where id=1",'delete':f"delete from {table} where id=1"}[operation]
+        race("update patients set active=false",action,False)
+        assert run("update patients set active=true").returncode==0
+        race(action,"update patients set active=false",True)
+        assert run("select active from patients").stdout.strip()=='f'
+print('PASS: 12 races across both clinical tables and all write operations')

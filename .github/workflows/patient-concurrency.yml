@@ -5,6 +5,7 @@ on:
     paths:
       - 'tests/patient-concurrency.sql'
       - 'tests/patient-concurrency.py'
+      - 'supabase/migrations/*serialize_clinical_patient_writes.sql'
       - '.github/workflows/patient-concurrency.yml'
 permissions:
   contents: read
