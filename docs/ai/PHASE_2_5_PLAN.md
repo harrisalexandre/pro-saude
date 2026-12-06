@@ -11,3 +11,6 @@ App.jsx sem interface clínica. BUSINESS_RULES define medicamentos por paciente,
 - 2.5.7 Homologação
 ## Decisões propostas, não aprovadas
 Admin e gestor consultam registros no escopo; doutor responsável gerencia medicamentos; gestor agenda consultas; doutor responsável atualiza estado clínico. Sem exclusão permanente pela interface; desativação de medicamento e cancelamento de consulta preservam histórico. Horários explícitos, fuso definido, sem inferir doses. Validar schema e policies atuais antes de implementar. Não ampliar acesso de familiares/idosos nesta etapa.
+
+### 2.5.1 — Permissões clínicas aprovadas e implementação inicial
+Responsável aprovou matriz: admin/gestor leitura medicamentos, doutor responsável cadastro/edição/desativação; todos no escopo agendam/reagendam/confirmam/cancelam consultas, somente doutor responsável registra realização; sem exclusão permanente via cliente. Migration 20261206204641 aplicada: RLS medicamentos, autoria INSERT, identidade imutável UPDATE, bloqueio DELETE ambos, guard status completed. SQL rollback 8 verificações aprovadas gestor/doutor. Pendentes: regressão admin e isolamento, validação doctor_id consulta, transições e concorrência de autorização, interface, horários. Guard também restringe reversão de completed ao doutor; não impede demais edições de consulta concluída. Sem dados permanentes criados.
