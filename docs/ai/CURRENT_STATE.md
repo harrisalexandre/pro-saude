@@ -267,3 +267,6 @@ Migration 20261206185620 aplicada; activity_log com RLS, SELECT apenas admin ati
 
 ### 2.2.5 — Homologação administrativa
 Deploy do histórico 47688353929 aprovado. Revisão encontrou perfil ativo em memória sem atualização em sessão aberta. Adicionada consulta leve de status/papel a cada 15s em aba visível e ao retornar à aba, sem loading global; preserva deduplicação de Auth, ignora resposta de sessão anterior. RLS continua autoridade; não revoga JWT. Build e homologação manual pendentes, inclusive concorrência, atribuição de serviço e retenção. Testar edição própria/alheia, cadastro, senha curta, duplicidade, cancelamento, desativação/reativação, sessão aberta, histórico, regressão ESF/doutor/paciente. Não avançar 2.3 até homologação.
+
+### 2.2.5 — Resultado da homologação manual
+Usuário confirmou 32/32 testes aprovados, zero falhas e zero pendências manuais: edição de perfil 5/5, cadastro administrativo 6/6, status 7/7 (incluindo sessão aberta), histórico 6/6 e regressão 8/8. Nenhuma observação. Permanecem pendências técnicas: teste concorrente de desativação, atribuição de autoria nas operações de serviço e definição de retenção. Etapa 2.2 permanece em fechamento técnico; não avançar 2.3 ainda.
