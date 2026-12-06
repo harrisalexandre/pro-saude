@@ -162,3 +162,7 @@ SEG-005/008: migration 20261206163630_phase_1_4_private_helpers_policy_consolida
 ### 06/12/2026 — Fase 1.4, homologação final SQL
 
 Regressão transacional aprovada: RLS ativo e grants restritos nas seis tabelas; helpers públicos ausentes; atualização pessoal permitida, escalonamento e alteração de active bloqueados; criação e reatribuição legítimas, bloqueio de vínculo externo, revogação de acesso do doutor anterior, bloqueio de edição ESF por doutor, gestor inativo sem acesso clínico/ESF ou criação de paciente, exclusão admin permitida. Consulta posterior: zero pacientes transitórios e zero vínculos de doutor incompatíveis com ESF/papel. Cadastro normal da Edge Function confirmado pelo usuário. Cinco achados da fase 1.4 implementados e homologados no banco; HTTP/UI/build e rollback HTTP induzido ainda pendentes para validação geral. Fase 1.5 não iniciada.
+
+### 06/12/2026 — Fase 1.5, bloco 2
+
+Edge Functions: validação de método, bearer, JSON, tipos, limites, e-mail, senha, UUID e ESF ativa antes de criar Auth; erros internos não retornados; autorização ativa e vínculo preservados; rollback da fase 1.3 mantido. Endpoint legado mantido exclusivamente admin, força kind doctor e exige ESF, usa mesmo código do principal. JWT habilitado. Deploy realizado; testes HTTP autenticados e regressão pendentes. Fase 1.6 não iniciada.
