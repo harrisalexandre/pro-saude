@@ -54,3 +54,6 @@ Migration 20261206200257 aplicada e versionada. Histórico administrativo exibe 
 
 ### 2.3.4 — Continuidade de atendimento
 Admin filtra pacientes sem doutor ou com doutor inativo; ambos painéis exibem responsável e alerta de inatividade. Formulário oferece doutores ativos da unidade, preserva opção atual inativa identificada até substituição explícita; backend existente valida atribuição. Nenhuma redistribuição automática. Deploy anterior 47695260308 aprovado; novo build e testes manuais pendentes.
+
+### 2.3.5 — Regressão e otimização
+Migration 20261206201120 aplicada e versionada: cinco índices FK e consolidação de quatro políticas profiles em duas, mantendo predicados. Regressão rollback gestor: leitura própria 1, externa 0, edição própria 1, status bloqueado (4/4). Redistribuição efetiva anterior 3/3, total acumulado 37/37 verificações. Performance Advisor sem warnings ou FKs sem índice; seis índices ainda sem uso, preservados. Security Advisor anterior sem erros, proteção de senha vazada pendente e rate limit privado intencional. Preservação clínica com registros não vazios, concorrência e homologação ainda pendentes.
