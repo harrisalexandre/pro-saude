@@ -18,3 +18,6 @@ DoctorPanel ignora error; métricas ESF podem exibir zero após falha; Admin map
 
 ### 2.2.1 — Edição do próprio perfil
 Implementada edição de nome e telefone do admin em Configurações, atualização restrita ao ID próprio e campos permitidos, validação de comprimento, retorno confirmado e sincronização do perfil em memória. Sem alterações de Auth, papéis, RLS ou schema. Build e homologação manual pendentes. Gestão de outros administradores e desativação aguardam definição de regras.
+
+### 2.2.2 — Edição da equipe administrativa
+Deploy 47685894317 aprovado para 2.2.1; homologação manual pendente. Usuário aprovou gestão de administradores sem exclusão permanente, com proteção contra autodesativação e último admin. Consulta confirmou sete admins ativos e policy de update admin existente. Implementada edição de nome/telefone de administradores, filtro role=admin, confirmação de retorno, atualização do próprio perfil quando aplicável. Sem mudança de grants, RLS ou Auth. Cadastro e status ainda pendentes; não expor status antes de proteção transacional no banco. Build e testes manuais pendentes.
