@@ -283,3 +283,6 @@ Deploy 47700194105 aprovado. Zero medicamentos existentes antes da migration 202
 
 ### 2.5.4 — Consultas
 Deploy horários 47700477705 aprovado. Migration 20261206205501 valida novo vínculo opcional de doutor ativo da ESF do paciente, preserva vínculo histórico inalterado. SQL rollback gestor 3/3 (válido, nulo, externo negado). AppointmentList integrado aos detalhes nos três painéis: agendar, editar/reagendar, confirmar, cancelar, realizar pelo responsável, filtros e erros. UI não edita estados finais; backend ainda não impõe todas transições. Data/hora usa fuso do dispositivo explicitamente, armazena ISO UTC. Lista de doutores limitada aos dados visíveis no painel. Build, DML horários e homologação pendentes. Concorrência de vínculo ainda pendente.
+
+### 2.5.5 — Agenda clínica
+Deploy consultas 47700656386 aprovado. ClinicalAgenda integrado ao menu admin e painéis gestor/doutor, consulta RLS sem privilégios extras, filtros hoje/próximas/pendentes/histórico/todas e status, paginação 25, atualização manual, estados de erro/carregamento. Horários no fuso dispositivo. Agenda somente leitura; alterações nos detalhes do paciente. Build e teste REST dos joins pendentes. Sem migration ou dados alterados.
