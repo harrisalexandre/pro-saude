@@ -175,3 +175,6 @@ Workflow api-security-smoke.yml criado para cinco verificações HTTP sem creden
 
 ### Evidência HTTP e revisão de segurança
 Run 47682191590, job 146185575190: cinco respostas HTTP 401 confirmadas nos logs (duas funções sem token e com token inválido, REST patients sem credenciais). Pages 47682191589 aprovado. Seis tabelas públicas com RLS e sem SELECT anon; RPC de limite sem EXECUTE anon/authenticated, upsert atômico revisado, não equivale a teste concorrente. Advisor: INFO tabela privada sem políticas intencional; WARN proteção de senhas vazadas desabilitada. HTTP com JWT válido e falhas induzidas ainda pendentes; não há sessão de teste disponível pelo conector. Nenhuma alteração funcional ou de dados.
+
+### Regressão automatizada e concorrência
+Run 47682680896 aprovado: 15/15 cenários com dependências simuladas, incluindo rollback incompleto; Pages 47682680765 aprovado. Novo workflow Registration concurrency executará 40 chamadas paralelas em PostgreSQL 15 descartável, usando cópia da função SQL revisada no Supabase e tabela mínima sem FK Auth. Esperado 20 aceitas/20 recusadas, isolamento por ator e reinício da janela. Execução pendente; não é teste HTTP autenticado nem integração com produção. Sem alterações de dados ou código funcional.
