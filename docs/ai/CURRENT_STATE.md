@@ -231,3 +231,6 @@ Dois testes transacionais SQL com rollback concluídos: grants anon, elevação 
 
 ### Smoke HTTP automatizado
 Workflow api-security-smoke.yml criado para cinco verificações HTTP sem credenciais: duas funções, ausência de token e token inválido, e REST patients sem chave. Apenas payload vazio, sem dados pessoais, sem secrets e sem operações válidas de cadastro. Aceita exclusivamente 401/403; execução pendente. Não cobre sessão autenticada, rollback ou concorrência.
+
+### Evidência HTTP e revisão de segurança
+Run 47682191590, job 146185575190: cinco respostas HTTP 401 confirmadas nos logs (duas funções sem token e com token inválido, REST patients sem credenciais). Pages 47682191589 aprovado. Seis tabelas públicas com RLS e sem SELECT anon; RPC de limite sem EXECUTE anon/authenticated, upsert atômico revisado, não equivale a teste concorrente. Advisor: INFO tabela privada sem políticas intencional; WARN proteção de senhas vazadas desabilitada. HTTP com JWT válido e falhas induzidas ainda pendentes; não há sessão de teste disponível pelo conector. Nenhuma alteração funcional ou de dados.
