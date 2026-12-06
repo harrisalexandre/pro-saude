@@ -137,3 +137,9 @@ Feature crítica só é concluída quando houver implementação, validação t�
 - Validação: catálogo de privilégios e trigger conferidos; transação SQL com rollback testou atualização pessoal, bloqueio de role/active para usuário comum e atualização administrativa. Deploy e fonte v3 conferidos.
 - Pendente: teste HTTP/E2E de cadastro e falha induzida em homologação, build e regressão por persona. Advisor ainda aponta RPCs SECURITY DEFINER can_access_esf/can_access_patient e proteção de senhas vazadas desabilitada; não alterados nesta etapa para evitar ampliação de escopo.
 - Fase 1.4 não iniciada.
+
+### 06/12/2026 — Validação complementar Fase 1.3
+
+- SQL transacional com rollback: gestor ESF pode atualizar nome/telefone; role, active e created_at protegidos; atualização de perfil alheio bloqueada; admin pode alterar active. Seis tabelas com RLS ativo, nenhum privilégio de tabela anon ou TRUNCATE/REFERENCES/TRIGGER authenticated; CRUD service_role preservado.
+- Edge Function v3: fonte implantada idêntica ao GitHub, JWT ativo. Cinco testes isolados do modelo de compensação passaram (falha de ESF/doutor, falha após criação de ESF, erro retornado e exceção na limpeza); não equivalem a executar a função real ou HTTP E2E.
+- Bloqueios: sem perfis doctor cadastrados; sem credenciais de homologação para HTTP autenticado; clone local falhou por DNS, build não executado. Fase 1.3 implementada, validação E2E ainda pendente. Fase 1.4 não iniciada.
