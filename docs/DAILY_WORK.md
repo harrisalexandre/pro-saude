@@ -301,3 +301,6 @@ SQL rollback 6/6: após redistribuição A1→A2, A1 não atualiza nem insere me
 
 ### 2.5.6 — Bloqueios de autorização clínica
 Migration 20261206231917: trigger existente agora bloqueia FOR SHARE paciente, perfil do ator, ESF e vínculo e revalida autorização usando valores bloqueados, incluindo realização e medicamentos. Mantém checagem paciente ativo para manutenção sem JWT. SQL rollback doutor 4/4 operações legítimas, total 50. Security Advisor sem novos achados. Concorrência em sessões independentes ainda não executada; possíveis deadlocks devem ser testados, vínculo do doutor indicado na consulta não é bloqueado por esta alteração. REST e homologação pendentes.
+
+### 2.5.6 — CI concorrência de autorização
+Suíte PostgreSQL 15 descartável aplica as duas migrations reais de bloqueio, schema mínimo e auth.uid simulado; 16 cenários de INSERT, duas tabelas, quatro revogações, duas ordens. Sem RLS real, sem UPDATE concorrente, sem dados reais. Resultado CI pendente. REST e homologação pendentes.
