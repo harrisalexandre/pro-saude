@@ -143,3 +143,10 @@ Feature crítica só é concluída quando houver implementação, validação t�
 - SQL transacional com rollback: gestor ESF pode atualizar nome/telefone; role, active e created_at protegidos; atualização de perfil alheio bloqueada; admin pode alterar active. Seis tabelas com RLS ativo, nenhum privilégio de tabela anon ou TRUNCATE/REFERENCES/TRIGGER authenticated; CRUD service_role preservado.
 - Edge Function v3: fonte implantada idêntica ao GitHub, JWT ativo. Cinco testes isolados do modelo de compensação passaram (falha de ESF/doutor, falha após criação de ESF, erro retornado e exceção na limpeza); não equivalem a executar a função real ou HTTP E2E.
 - Bloqueios: sem perfis doctor cadastrados; sem credenciais de homologação para HTTP autenticado; clone local falhou por DNS, build não executado. Fase 1.3 implementada, validação E2E ainda pendente. Fase 1.4 não iniciada.
+
+### 06/12/2026 — Homologação RLS e correção de reatribuição
+
+- Seis contas de teste e duas ESFs HOMOL-A/B configuradas. Teste inicial falhou na reatribuição legítima: gestor lê vínculo, mas RLS de profiles oculta o doutor.
+- Migration 20261206162134_fix_manager_patient_reassignment_rls aplicada: helper privado SECURITY DEFINER com search_path vazio, autorização por vínculo do gestor e doutor ativo da mesma ESF, EXECUTE apenas authenticated entre papéis de API. Sem ampliação de leitura de profiles.
+- Reexecução SQL com claims simuladas e rollback: 20 cenários aprovados, incluindo isolamento das seis personas, edição própria, bloqueios de edição/exclusão/reatribuição indevidas, reatribuição legítima, perda/ganho de acesso, exclusão admin, rejeição de doutor inativo e não-doutor, remoção de vínculo e preservação da privacidade de profiles. Zero pacientes transitórios restantes; doutor ativo restaurado. Advisor sem novos alertas.
+- Pendentes: login e HTTP E2E da Edge Function com credenciais sob controle do usuário, build/CI e regressão de interface. Fase 1.4 não iniciada.
