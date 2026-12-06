@@ -25,6 +25,8 @@ jobs:
             npm install --package-lock-only --ignore-scripts --no-audit
           fi
           npm ci --ignore-scripts --no-audit
+      - name: Export lockfile for review
+        run: node -e 'console.log("LOCKFILE_JSON="+JSON.stringify(require("./package-lock.json")))'
       - name: Audit
         run: npm audit --audit-level=high --json > npm-audit.json
       - name: Build

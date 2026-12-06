@@ -123,3 +123,7 @@ Contador atômico por usuário em janela fixa de cinco minutos (20 tentativas), 
 ### Fase 1.6 — SEG-013: auditoria CI
 
 Workflow dependency-audit.yml publicado em main (852f5d85fbeee388a1dbc2435a894207dbf082cc), Node 22, permissões contents:read, geração de lockfile quando ausente, npm ci --ignore-scripts, npm audit e npm run check, artefatos por sete dias. Consulta de runs inicialmente vazia; execução, lockfile versionado, diagnóstico e build ainda não confirmados. Nenhuma versão de dependência alterada. Fase 1.6 em andamento.
+
+### Fase 1.6 — Resultado inicial SEG-013
+
+Run 47677438460 aprovado: npm ci, npm audit e build Vite 8.4.1 (2015 módulos). Artefato 15999835189 inspecionado: zero vulnerabilidades em todas as severidades, 60 dependências contabilizadas. Bundle JS 608,62 kB (aviso de tamanho, não falha). Lockfile gerado mas ainda não versionado; workflow passa a exportar JSON do lockfile nos logs para transferência verificável pelo conector. Sem mudança nas versões declaradas. Pendente versionamento e nova validação.
