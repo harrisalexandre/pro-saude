@@ -184,3 +184,6 @@ Run 47682909044 aprovado: 40 sessões paralelas PostgreSQL 15 descartável, 20 a
 
 ### Validação HTTP autenticada — roteiro local
 Publicado docs/ai/AUTHENTICATED_HTTP_TESTS.md para execução com sessão existente de doutor e gestor de homologação, sem exportar tokens ou senhas. Payload vazio e RPC restrita; gestor pode consumir uma tentativa. Resultados pendentes; não cobre cadastro cruzado válido ou rollback integrado. Sem mudanças funcionais.
+
+### Homologação HTTP autenticada — resultado
+Evidência visual fornecida pelo usuário: Doutor A1 manage-staff-user 403, admin-create-doctor 403, RPC consume_staff_registration_limit 403; Gestor A respectivamente 400, 403, 403. Seis resultados esperados aprovados. Total contabilizado 83/83 (57 interface, 11 HTTP, 15 simulações), além de regressões SQL e concorrência isolada. Fase 1.7: validação de homologação executada com ressalvas; 13/15 achados implementados, SEG-006 e SEG-014 parciais. Permanecem pendentes cadastro cruzado HTTP com payload válido, HTTP 429 integrado, rollback integrado real, revisão final Auth e requisitos pré-produção. Não autoriza uso de dados reais. Recomenda-se encerramento administrativo condicionado à aceitação explícita das ressalvas e retomada do desenvolvimento funcional. Nenhuma alteração funcional.
