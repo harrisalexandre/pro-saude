@@ -1,0 +1,4 @@
+import React from "react";
+export default function MedicationSchedule({times,onChange,disabled}){
+return <fieldset disabled={disabled} style={{border:"1px solid var(--line,#ddd)",padding:12,borderRadius:8}}><legend>Horários diários de administração</legend><p>Informe somente horários prescritos. Sem horários, nenhum lembrete será programado. Lembretes ainda não estão disponíveis.</p>{times.map((time,i)=><div key={i} className="logout-actions"><label className="field"><span>Horário {i+1}</span><input type="time" required step="60" value={time} onChange={e=>onChange(times.map((t,j)=>i===j?e.target.value:t))}/></label><button type="button" className="secondary-btn" onClick={()=>onChange(times.filter((_,j)=>i!==j))}>Remover horário {i+1}</button></div>)}<button type="button" className="secondary-btn" onClick={()=>onChange([...times,""])}>Adicionar horário</button></fieldset>
+}

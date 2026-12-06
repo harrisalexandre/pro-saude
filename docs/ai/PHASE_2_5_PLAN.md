@@ -17,3 +17,6 @@ Responsável aprovou matriz: admin/gestor leitura medicamentos, doutor responsá
 
 ### 2.5.2 — Interface inicial de medicamentos
 MedicationList integrado aos detalhes do paciente nos três painéis. Leitura, filtro ativo/inativo, cadastro, edição e desativação confirmada pelo doutor responsável, retorno de mutação verificado, erro/loading/retry. Sem exclusão, sem alteração de horários existentes, sem inferência de dose. Horários e validação backend adicional na próxima subetapa. Build e homologação pendentes. Sem migration nesta rodada.
+
+### 2.5.3 — Horários diários
+Deploy 47700194105 aprovado. Zero medicamentos existentes antes da migration 20261206205330. schedules JSONB array de strings HH:mm únicas, vazio permitido; constraint valida formato e nome não vazio. Oito verificações diretas da função aprovadas; DML autenticado e build novo pendentes. UI adiciona/remove horários explícitos, ordena e valida duplicidade, mostra horários em leitura. Frequência diária apenas, sem inferência, sem lembretes reais, fuso do paciente ainda não definido; não usar para entrega de notificações até definir fuso. Advisor sem novos achados.
