@@ -157,3 +157,6 @@ Identificada expressão profile.full_(name...) introduzida por substituição an
 
 ### Reteste de interface e sessão
 Usuário confirmou funcionamento após commit b376fb1ef55f67a62ab3f6420453a144e34aa3f9. Retomada homologação gestores A/B; confirmação não equivale a teste HTTP ou validação individual de todos os cenários de recuperação de erro.
+
+### Homologação dos gestores ESF — resultado
+Usuário confirmou 17/17 testes de interface: Gestor A 10/10, Gestor B 7/7; login, isolamento de equipe e pacientes, cadastro de doutor (A), cadastro e edição de pacientes, reatribuição A1→A2, restrição de seleção de ESF/doutor e ausência de exclusão no gestor A. Total admin + gestores 27/27. Testes HTTP diretos ainda pendentes. Próximo bloco: doutores A1/A2/B1.
