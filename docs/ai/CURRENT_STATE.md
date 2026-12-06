@@ -285,3 +285,6 @@ Migrations 20261206195844 e 20261206200057 aplicadas e versionadas: índice úni
 
 ### 2.3.3 — Auditoria de transferência
 Migration 20261206200257 aplicada e versionada. Histórico administrativo exibe origem e destino por nome (fallback UUID). SQL rollback confirmou gestor sem UPDATE, destino inativo bloqueado e auditoria com ator/origem/destino (3/3; acumulado transferência 5/5). Deploy anterior 47695040870 aprovado. Novo build, concorrência específica e homologação manual pendentes. Histórico anterior não retroativo.
+
+### 2.3.4 — Continuidade de atendimento
+Admin filtra pacientes sem doutor ou com doutor inativo; ambos painéis exibem responsável e alerta de inatividade. Formulário oferece doutores ativos da unidade, preserva opção atual inativa identificada até substituição explícita; backend existente valida atribuição. Nenhuma redistribuição automática. Deploy anterior 47695260308 aprovado; novo build e testes manuais pendentes.
