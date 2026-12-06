@@ -297,3 +297,6 @@ Migration 20261206201120 aplicada e versionada: cinco índices FK e consolidaç�
 
 ### Encerramento 2.3 e início 2.4
 Por decisão explícita do responsável, os 30 testes manuais 2.3 foram dispensados por falta de tempo; não executados nem contabilizados como evidência. Encerramento administrativo com 44 verificações técnicas aprovadas e ressalvas anteriores. 2.4 iniciada: revisão de App.jsx confirma cadastro/edição/status/atribuição existentes, exclusão admin existente, DoctorPanel somente leitura sem tratamento de erro/loading. Próximos passos: detalhes e filtros, estados de consulta, validação cadastral, regressão. Exclusão/retensão e efeitos do status paciente aguardam decisão explícita; não ampliar permissões. Não autoriza produção.
+
+### 2.4.2 — Validação cadastral
+Regras 2.4 aprovadas pelo responsável: desativação em vez de exclusão, histórico preservado, admin/gestor editam no escopo, doutor somente leitura cadastral, transferência entre ESFs apenas admin. Migration 20261206201903 aplicada e versionada: nome, CPF opcional normalizado/único e nascimento. Frontend valida os mesmos campos e telefone (10–15 dígitos, pontuação usual); telefone ainda sem validação backend. Teste SQL bloqueado pela ferramenta; build e regressão pendentes. Status, exclusão e permissões ainda não alterados.
