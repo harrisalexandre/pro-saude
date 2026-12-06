@@ -295,3 +295,6 @@ SQL rollback admin 6/6 (medicamento negado, agendar, confirmar, realização neg
 
 ### 2.5.6 — Redistribuição clínica
 SQL rollback: A1 cria medicamento e consulta temporários; A2 não vê ambos antes da redistribuição; gestor A redistribui paciente a A2; A1 perde leitura de ambos; A2 passa a visualizar ambos preservados. Seis verificações de leitura aprovadas, total acumulado 40. Teste sequencial, não demonstra concorrência nem revogação de dados já carregados no navegador. Pendentes testes de escrita após redistribuição, concorrência, REST e homologação. Sem alteração funcional ou migration nesta rodada.
+
+### 2.5.6 — Revogação de escrita
+SQL rollback 6/6: após redistribuição A1→A2, A1 não atualiza nem insere medicamentos ou consultas; A2 atualiza medicamento e conclui consulta preservada. Total acumulado 46 verificações. Teste sequencial, não comprova concorrência. Pendentes concorrência de autorização, REST agenda e homologação. Sem alteração de schema ou frontend.
