@@ -24,3 +24,6 @@ Deploy 47685894317 aprovado para 2.2.1; homologação manual pendente. Usuário 
 
 ### 2.2.2 — Cadastro administrativo
 Deploy anterior 47686494608 aprovado. Cadastro admin via manage-staff-user, exclusivamente admin ativo, sem vínculo ESF, validação e rollback existentes; legado continua doctor-only. Frontend Configurações + NOVO ADMINISTRADOR. Três cenários mock adicionais. Build, CI e homologação real pendentes. Sem criação de contas nesta rodada. Status e proteção transacional pendentes.
+
+### 2.2.3 — Status administrativo
+Migration 20261206185315 aplicada. Trigger preserva guard anterior, bloqueia alteração de papel via cliente e autodesativação; bloqueia linha do admin executor NOWAIT para impedir desativações recíprocas concorrentes. Proteção vale para clientes authenticated/anon, não manutenção privilegiada. SQL rollback aprovado: autodesativação, desativação/reativação de outro, alteração de papel, último admin, gestor. Concorrência real e sessão aberta ainda pendentes. UI com confirmação, sem botão próprio, retorno confirmado. Build pendente. Cadastro anterior CI e deploy aprovados (47686919271/47686919282).
