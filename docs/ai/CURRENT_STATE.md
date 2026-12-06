@@ -357,3 +357,6 @@ SQL rollback: A1 cria medicamento e consulta temporários; A2 não vê ambos ant
 
 ### 2.5.6 — Revogação de escrita
 SQL rollback 6/6: após redistribuição A1→A2, A1 não atualiza nem insere medicamentos ou consultas; A2 atualiza medicamento e conclui consulta preservada. Total acumulado 46 verificações. Teste sequencial, não comprova concorrência. Pendentes concorrência de autorização, REST agenda e homologação. Sem alteração de schema ou frontend.
+
+### 2.5.6 — Bloqueios de autorização clínica
+Migration 20261206231917: trigger existente agora bloqueia FOR SHARE paciente, perfil do ator, ESF e vínculo e revalida autorização usando valores bloqueados, incluindo realização e medicamentos. Mantém checagem paciente ativo para manutenção sem JWT. SQL rollback doutor 4/4 operações legítimas, total 50. Security Advisor sem novos achados. Concorrência em sessões independentes ainda não executada; possíveis deadlocks devem ser testados, vínculo do doutor indicado na consulta não é bloqueado por esta alteração. REST e homologação pendentes.
