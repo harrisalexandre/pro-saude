@@ -219,3 +219,6 @@ Usuário confirmou funcionamento após commit b376fb1ef55f67a62ab3f6420453a144e3
 
 ### Homologação dos gestores ESF — resultado
 Usuário confirmou 17/17 testes de interface: Gestor A 10/10, Gestor B 7/7; login, isolamento de equipe e pacientes, cadastro de doutor (A), cadastro e edição de pacientes, reatribuição A1→A2, restrição de seleção de ESF/doutor e ausência de exclusão no gestor A. Total admin + gestores 27/27. Testes HTTP diretos ainda pendentes. Próximo bloco: doutores A1/A2/B1.
+
+### Homologação dos doutores
+Usuário confirmou 14/14 testes de interface (A1 5/5, A2 5/5, B1 4/4), incluindo revogação e concessão de acesso após reatribuição, isolamento entre ESFs e ausência de exclusão. Total acumulado 41/41. Próximo bloco: autenticação e recuperação de senha. HTTP direto permanece pendente.
