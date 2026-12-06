@@ -225,3 +225,6 @@ Usuário confirmou 14/14 testes de interface (A1 5/5, A2 5/5, B1 4/4), incluindo
 
 ### Homologação de autenticação
 Usuário confirmou 16/16 testes manuais: login/sessão 7/7 e recuperação 9/9, incluindo entrega de e-mail, redefinição, rejeição de senha curta e divergente, senha antiga recusada e nova aceita. Total acumulado 57/57. Não equivale a validação HTTP direta ou de todas as configurações Auth. Próximo bloco: API e Edge Functions.
+
+### Bloco 5 — regressão técnica
+Dois testes transacionais SQL com rollback concluídos: grants anon, elevação de role, leitura/alteração entre ESFs, alteração de vínculo, exclusão pelo gestor e acesso clínico de doutor inativo bloqueados. Funções implantadas manage-staff-user v6 e admin-create-doctor v5 ativas com JWT obrigatório; revisão de código confirma validações e rollback. Cadastro legítimo da função principal confirmado nos blocos admin/gestor. Tentativa HTTP sem autenticação via curl falhou na resolução DNS (nenhum status HTTP). HTTP direto, token inválido, legado, falhas induzidas e concorrência permanecem pendentes; não declarar homologação integral. Sem mudanças no banco ou código de aplicação.
