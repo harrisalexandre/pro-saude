@@ -32,3 +32,6 @@ Deploy agenda 47700844152 aprovado. Migration 20261206205858 impõe INSERT sched
 
 ### 2.5.6 — Regressão administrativa e isolamento
 SQL rollback admin 6/6 (medicamento negado, agendar, confirmar, realização negada, cancelar, reabrir negado). Após migration 20261206210036, doutor A1 cria medicamento e consulta temporários; doutor B1 não vê ambos (2/2). Total acumulado 34 verificações. Performance Advisor dois WARN initplan corrigidos, seis INFO índices preservados. Pendentes isolamento intra-ESF, concorrência e REST agenda; sem homologação manual.
+
+### 2.5.6 — Redistribuição clínica
+SQL rollback: A1 cria medicamento e consulta temporários; A2 não vê ambos antes da redistribuição; gestor A redistribui paciente a A2; A1 perde leitura de ambos; A2 passa a visualizar ambos preservados. Seis verificações de leitura aprovadas, total acumulado 40. Teste sequencial, não demonstra concorrência nem revogação de dados já carregados no navegador. Pendentes testes de escrita após redistribuição, concorrência, REST e homologação. Sem alteração funcional ou migration nesta rodada.
