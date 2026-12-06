@@ -15,3 +15,6 @@ Banco consultado: seis tabelas públicas profiles, esfs, esf_members, patients, 
 - [ ] 2.9 Integração: regressões por persona, RLS, desktop/mobile, acessibilidade, segurança e requisitos pré-produção.
 ## Pendências técnicas
 DoctorPanel ignora error; métricas ESF podem exibir zero após falha; Admin mapeia apenas primeiro vínculo de doutor; histórico não é auditoria; status ESF não tem controle no formulário de edição; não ampliar permissões nem apagar dados para corrigir. Revisão estática, sem novo teste funcional ou alteração de schema nesta etapa. Checklist deve acompanhar cada resposta de desenvolvimento.
+
+### 2.2.1 — Edição do próprio perfil
+Implementada edição de nome e telefone do admin em Configurações, atualização restrita ao ID próprio e campos permitidos, validação de comprimento, retorno confirmado e sincronização do perfil em memória. Sem alterações de Auth, papéis, RLS ou schema. Build e homologação manual pendentes. Gestão de outros administradores e desativação aguardam definição de regras.

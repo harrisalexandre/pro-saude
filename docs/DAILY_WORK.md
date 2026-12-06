@@ -190,3 +190,6 @@ Evidência visual fornecida pelo usuário: Doutor A1 manage-staff-user 403, admi
 
 ### Fase 2 — 2.1 concluída
 Usuário aprovou encerramento administrativo da Fase 1 com ressalvas e início da Fase 2. Inventário estático de App/Entry/Landing/main, schema e policies realizado. Plano e checklist em docs/ai/PHASE_2_PLAN.md. Próxima etapa 2.2; sem alteração funcional ou de dados. Pendências pré-produção da Fase 1 permanecem.
+
+### 2.2.1 — Edição do próprio perfil
+Implementada edição de nome e telefone do admin em Configurações, atualização restrita ao ID próprio e campos permitidos, validação de comprimento, retorno confirmado e sincronização do perfil em memória. Sem alterações de Auth, papéis, RLS ou schema. Build e homologação manual pendentes. Gestão de outros administradores e desativação aguardam definição de regras.
