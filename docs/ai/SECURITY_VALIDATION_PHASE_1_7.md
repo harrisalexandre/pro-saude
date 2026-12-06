@@ -27,3 +27,6 @@ CRUD pacientes/equipe, medicamentos, consultas, família/cuidador, experiência 
 
 ### Homologação administrativa — 06/12/2026
 Usuário confirmou 8/10 testes; cadastro de doutor e senha curta não executados por ausência do botão na aba Doutores. Restaurado botão, formulário com ESF ativa obrigatória e envio via manage-staff-user kind doctor; preservadas validações backend e demais fluxos. Build/deploy e reteste manual pendentes.
+
+### Homologação administrativa — reteste
+Usuário confirmou cadastro de doutor e bloqueio de senha de sete caracteres após correção d05f4fbcc7e43dc210311f914937c931361f03c2. Bloco administrativo 10/10 aprovado por relato do usuário; bloqueio na interface não prova rejeição HTTP direta. Próximo bloco: gestores ESF A/B.
