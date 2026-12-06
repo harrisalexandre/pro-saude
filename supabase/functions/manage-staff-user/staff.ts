@@ -32,6 +32,10 @@ export function handler(legacy = false) { return async (req: Request) => {
   if(kind==="admin"){
    if(caller.role!=="admin") return json({error:"Sem permissão para cadastrar administradores."},403);
    esfId=null;
+  } else if(kind==="elderly"){
+   if(caller.role!=="admin") return json({error:"Apenas o administrador pode cadastrar acesso do idoso."},403);
+   if(typeof body.patient_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.patient_id)) return json({error:"Paciente inválido."},400);
+   esfId=null;
   } else if(kind==="caregiver"){
    if(caller.role!=="admin") return json({error:"Apenas o administrador pode cadastrar cuidadores."},403);
    esfId=null;
@@ -62,6 +66,9 @@ export function handler(legacy = false) { return async (req: Request) => {
     if(pe) throw pe;
     const {error:me}=await admin.from("esf_members").insert({esf_id:esfId,user_id:uid,role:"manager"});
     if(me) throw me;
+   }else if(kind==="elderly"){
+    const {error:pe}=await admin.rpc("register_elderly_profile",{actor:user.id,new_user:uid,target_patient:body.patient_id});
+    if(pe) throw pe;
    }else if(kind==="admin"||kind==="caregiver"){
     const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:kind,phone:body.phone||null,active:true});
     if(pe) throw pe;

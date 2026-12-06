@@ -102,3 +102,6 @@ Responsável aprovou matriz: admin/gestor leitura medicamentos, doutor responsá
 
 ### Encerramento 2.5 e início 2.6
 Deploy 47715881354 aprovado. Responsável dispensou homologação manual (21 itens), assumida para continuidade, não executada nem contabilizada. 66 verificações técnicas aprovadas. REST autenticado, UPDATE concorrente, vínculo concorrente do doutor indicado e revisão pré-produção permanecem ressalvas não verificadas. Encerramento administrativo, não autorização de produção. 2.6.1 iniciada com propostas em PHASE_2_6_PLAN.md, aguardando aprovação explícita das regras de acesso. Sem alteração funcional ou de banco.
+
+### 2.7 — Identidade e associação de paciente
+Deploy 2.6 47718572476 aprovado; implementação demonstrativa encerrada para continuidade, homologação manual pendente. Migration 20261206235132 adiciona role elderly e associação privada 1:1 paciente/perfil, RPC service_role cria perfil e vínculo atomicamente após validar admin ativo, paciente e ESF ativos. Edge cadastro elderly somente admin, legado doctor-only. Nome do perfil vem do paciente. Decisão de implementação: uma conta por paciente, sem autoinscrição ou transferência de vínculo. Sem acesso clínico ou interface nesta rodada; cadastro via UI e testes positivos pendentes. Dados fictícios apenas.
