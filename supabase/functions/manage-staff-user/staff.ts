@@ -22,7 +22,7 @@ export function handler(legacy = false) { return async (req: Request) => {
    if(body[field]!=null && typeof body[field]!=="string") return json({error:"Campo inválido: "+field},400);
   }
   for(const field of ["email","full_name","esf_name","code","address","phone","esf_id"]) if(typeof body[field]==="string") body[field]=body[field].trim();
-  if(!body.email || body.email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || !body.full_name || body.full_name.length>200 || typeof body.password!=="string" || body.password.length<6 || body.password.length>1024) return json({error:"Nome, e-mail ou senha inválidos."},400);
+  if(!body.email || body.email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || !body.full_name || body.full_name.length>200 || typeof body.password!=="string" || body.password.length<8 || body.password.length>1024) return json({error:"Nome, e-mail ou senha inválidos. A senha deve ter pelo menos 8 caracteres."},400);
   for(const field of ["esf_name","code","address","phone"]) if(body[field]?.length>500) return json({error:"Campo muito longo: "+field},400);
   const kind=legacy?"doctor":body.kind;
   let esfId=body.esf_id||null;
