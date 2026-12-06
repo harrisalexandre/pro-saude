@@ -15,3 +15,11 @@ insert into patients values(2,'Test',null,'','(00) 00000-0000');
 if (select cpf is not null from patients where id=2) then raise exception 'blank CPF not normalized'; end if;
 end $$;
 select 'PASS: trim, blank name, future date, repeated CPF, short phone, optional CPF and formatted phone';
+
+insert into patients values(3,'Synthetic test',null,'529.982.247-25',null);
+do $$ begin
+if (select cpf from patients where id=3)<>'52998224725' then raise exception 'CPF normalization failed'; end if;
+begin insert into patients values(4,'Synthetic duplicate',null,'52998224725',null); raise exception 'duplicate accepted'; exception when unique_violation then null; end;
+begin insert into patients values(4,'Synthetic invalid',null,'52998224726',null); raise exception 'invalid checksum accepted'; exception when check_violation then null; end;
+end $$;
+select 'PASS CPF normalization, duplicate denial, checksum denial';

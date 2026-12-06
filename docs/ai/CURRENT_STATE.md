@@ -315,3 +315,6 @@ Deploy 47698124257 aprovado. Migration 20261206203213 preserva vínculos existen
 
 ### 2.4.6 — Regressão inicial
 Deploy 47698280671 aprovado. SQL com rollback: doutor A1 UPDATE zero; gestor A desativa 2; admin desativa 3; gestor A lê 2 inativos; helper de escrita clínica retorna zero após desativação e 2 após reativação, em comandos separados. CTE UPDATE+helper no mesmo comando observa snapshot anterior e não foi contabilizada como teste de bloqueio. Estado final 3 pacientes ativos, zero vínculos inválidos. Advisor segurança sem novos achados; performance 6 índices sem uso, preservados. Pendentes DML clínico real, INSERT doutor, transferência, vínculo inativo, CPF válido/duplicado, concorrência e homologação navegador.
+
+### 2.4.6 — Regressão adicional
+SQL rollback aprovado: INSERT paciente pelo doutor negado; admin desativa paciente com doutor inativo preservando vínculo; admin transfere paciente para ESF ativa sem responsável; gestor não altera esf_id (teste com UUID inexistente, não destino válido); gestor insere medicamento e consulta em paciente ativo, mantém leitura após desativação, INSERT de ambos negado enquanto inativo, UPDATE medicamento após reativação aprovado. Teste CPF sintético válido/duplicado/checksum adicionado ao CI, resultado pendente. Concorrência e homologação pendentes. Sem novas migrations.
