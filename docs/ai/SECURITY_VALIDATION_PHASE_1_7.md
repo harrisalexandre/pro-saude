@@ -24,3 +24,6 @@ SEG-014: relatório e roteiro publicados; definição original do achado não lo
 7. Antes de dados reais: revisar Auth, SMTP, MFA, proteção de senhas vazadas, backup/restauração, auditoria de acesso, LGPD e resposta a incidentes.
 ## Fila funcional
 CRUD pacientes/equipe, medicamentos, consultas, família/cuidador, experiência idoso, SOS, notificações e governança. Não confundir com conclusão da auditoria.
+
+### Homologação administrativa — 06/12/2026
+Usuário confirmou 8/10 testes; cadastro de doutor e senha curta não executados por ausência do botão na aba Doutores. Restaurado botão, formulário com ESF ativa obrigatória e envio via manage-staff-user kind doctor; preservadas validações backend e demais fluxos. Build/deploy e reteste manual pendentes.

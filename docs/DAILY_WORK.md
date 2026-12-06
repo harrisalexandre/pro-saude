@@ -139,3 +139,6 @@ SEG-006: mínimo de oito caracteres para novas senhas implementado no cadastro; 
 ### 06/12/2026 — Fase 1.7
 
 Regressão integrada SQL aprovada com rollback: seis personas, duas ESFs, pacientes/medicamentos/consultas, reatribuição e revogação de acesso; RLS/grants conferidos. Relatório e roteiro em docs/ai/SECURITY_VALIDATION_PHASE_1_7.md. Homologação HTTP/UI, Auth e definição original SEG-014 pendentes. Não declarar produção pronta.
+
+### Homologação administrativa — 06/12/2026
+Usuário confirmou 8/10 testes; cadastro de doutor e senha curta não executados por ausência do botão na aba Doutores. Restaurado botão, formulário com ESF ativa obrigatória e envio via manage-staff-user kind doctor; preservadas validações backend e demais fluxos. Build/deploy e reteste manual pendentes.
