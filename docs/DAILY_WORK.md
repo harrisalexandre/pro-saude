@@ -286,3 +286,6 @@ Deploy horários 47700477705 aprovado. Migration 20261206205501 valida novo vín
 
 ### 2.5.5 — Agenda clínica
 Deploy consultas 47700656386 aprovado. ClinicalAgenda integrado ao menu admin e painéis gestor/doutor, consulta RLS sem privilégios extras, filtros hoje/próximas/pendentes/histórico/todas e status, paginação 25, atualização manual, estados de erro/carregamento. Horários no fuso dispositivo. Agenda somente leitura; alterações nos detalhes do paciente. Build e teste REST dos joins pendentes. Sem migration ou dados alterados.
+
+### 2.5.6 — Integridade de estados
+Deploy agenda 47700844152 aprovado. Migration 20261206205858 impõe INSERT scheduled, transições scheduled→confirmed/completed/cancelled, confirmed→completed/cancelled, estados finais somente leitura para authenticated; realização exclusiva doutor responsável. SQL rollback doutor 7/7: horários válidos, duplicidade negada, estado inicial inválido negado, confirmação, reversão negada, realização, edição final negada. Advisor sem novos achados. Decisão: estados finais imutáveis via cliente; manutenção privilegiada não abrangida. Pendentes admin, isolamento, concorrência de autorização, REST agenda e homologação.
