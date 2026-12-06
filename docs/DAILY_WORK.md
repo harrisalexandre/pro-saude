@@ -241,3 +241,6 @@ Por decisão explícita do responsável, os 30 testes manuais 2.3 foram dispensa
 
 ### 2.4.2 — Validação cadastral
 Regras 2.4 aprovadas pelo responsável: desativação em vez de exclusão, histórico preservado, admin/gestor editam no escopo, doutor somente leitura cadastral, transferência entre ESFs apenas admin. Migration 20261206201903 aplicada e versionada: nome, CPF opcional normalizado/único e nascimento. Frontend valida os mesmos campos e telefone (10–15 dígitos, pontuação usual); telefone ainda sem validação backend. Teste SQL bloqueado pela ferramenta; build e regressão pendentes. Status, exclusão e permissões ainda não alterados.
+
+### 2.4.2 — Telefone e CI
+Deploy 47697435743 aprovado. Migration 20261206202624 aplicada e versionada, zero telefones incompatíveis antes da alteração. Constraint permite vazio/nulo ou 10–15 dígitos com pontuação usual. CI isolado aplica migrations reais e testa sete verificações básicas, sem dados reais; execução pendente. CPF válido/duplicado e regressão RLS ainda pendentes. Advisor sem novos achados.

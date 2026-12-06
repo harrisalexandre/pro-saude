@@ -1,0 +1,1 @@
+alter table public.patients add constraint patients_phone_format_check check (phone is null or btrim(phone)='' or (phone ~ '^[0-9+(). -]+$' and length(regexp_replace(phone,'[^0-9]','','g')) between 10 and 15));
