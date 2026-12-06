@@ -48,3 +48,6 @@ Usuário confirmou 17/17 testes de interface: Gestor A 10/10, Gestor B 7/7; logi
 
 ### Homologação dos doutores
 Usuário confirmou 14/14 testes de interface (A1 5/5, A2 5/5, B1 4/4), incluindo revogação e concessão de acesso após reatribuição, isolamento entre ESFs e ausência de exclusão. Total acumulado 41/41. Próximo bloco: autenticação e recuperação de senha. HTTP direto permanece pendente.
+
+### Homologação de autenticação
+Usuário confirmou 16/16 testes manuais: login/sessão 7/7 e recuperação 9/9, incluindo entrega de e-mail, redefinição, rejeição de senha curta e divergente, senha antiga recusada e nova aceita. Total acumulado 57/57. Não equivale a validação HTTP direta ou de todas as configurações Auth. Próximo bloco: API e Edge Functions.
