@@ -378,3 +378,6 @@ Migration 20261206233326: trigger exige criação pending por perfil ativo admin
 
 ### 2.6.2 — CI integridade de vínculos
 Workflow PostgreSQL 15 descartável aplica ambas migrations reais e testa criação, duplicidade, múltiplos pacientes, ativação sem autorização, cronologia, ativação legítima, reversão, identidade, histórico, revogação com conta inativa, reabertura, exclusão, novo vínculo com conta inativa e nova autorização após revogação. Resultado pendente. Schema mínimo, sem Auth real, sem concorrência ou API. Nenhuma alteração no banco principal.
+
+### 2.6.2 — Concorrência de vínculos
+CI 47717105689 e deploy 47717105586 aprovados; 14 cenários de ciclo de vida, total 22 verificações. Adicionados dois cenários concorrentes de criação duplicada, primeiro commit ou rollback, usando migrations reais em schema mínimo. Resultado pendente. Sem Auth real ou API; sincronização por advisory lock e janela de espera, não comprova todos os interleavings. Nenhuma alteração no Supabase principal.

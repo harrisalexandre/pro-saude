@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'tests/caregiver-link-validation.sql'
+      - 'tests/caregiver-link-concurrency.py'
       - 'supabase/migrations/*phase_2_6_caregiver*.sql'
       - '.github/workflows/caregiver-link-validation.yml'
 permissions:
@@ -38,3 +39,5 @@ jobs:
         run: |
           set -euo pipefail
           psql -v ON_ERROR_STOP=1 -f tests/caregiver-link-validation.sql
+
+          python3 tests/caregiver-link-concurrency.py
