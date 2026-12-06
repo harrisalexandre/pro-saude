@@ -91,3 +91,7 @@ Ao concluir uma etapa relevante:
 - Migration 20261206162134_fix_manager_patient_reassignment_rls aplicada: helper privado SECURITY DEFINER com search_path vazio, autorização por vínculo do gestor e doutor ativo da mesma ESF, EXECUTE apenas authenticated entre papéis de API. Sem ampliação de leitura de profiles.
 - Reexecução SQL com claims simuladas e rollback: 20 cenários aprovados, incluindo isolamento das seis personas, edição própria, bloqueios de edição/exclusão/reatribuição indevidas, reatribuição legítima, perda/ganho de acesso, exclusão admin, rejeição de doutor inativo e não-doutor, remoção de vínculo e preservação da privacidade de profiles. Zero pacientes transitórios restantes; doutor ativo restaurado. Advisor sem novos alertas.
 - Pendentes: login e HTTP E2E da Edge Function com credenciais sob controle do usuário, build/CI e regressão de interface. Fase 1.4 não iniciada.
+
+### 06/12/2026 — Fase 1.4, bloco 2
+
+SEG-002/003/004: migrations 20261206162947_phase_1_4_patient_esf_scope e 20261206163007_phase_1_4_patient_insert_returning aplicadas. Validação de doutor ativo e vínculo na criação/edição inclusive admin; created_by autenticado no INSERT; proteção de escopo para não-admin; UPDATE ESF somente admin/gestor. SELECT de pacientes usa dados da linha para suportar INSERT RETURNING. Doutor pode criar para si na própria ESF, não editar ESF. 20 cenários SQL com rollback passaram após correção de INSERT RETURNING. Pendentes SEG-005/008, regressão integrada, HTTP/UI/build. Fase 1.5 não iniciada.

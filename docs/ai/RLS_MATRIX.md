@@ -27,7 +27,7 @@
 | Gestor ESF | medications | D — pacientes da própria ESF | D | D | D |
 | Gestor ESF | appointments | D — pacientes da própria ESF | D | D | D |
 | Doutor | profiles | próprio | — | próprio | — |
-| Doutor | esfs | D | — | D | — |
+| Doutor | esfs | D | — | — | — |
 | Doutor | esf_members | próprio | — | — | — |
 | Doutor | patients | D — somente atribuídos | D | D — somente atribuídos | — |
 | Doutor | medications | D — pacientes atribuídos | D | D | D |
@@ -79,3 +79,6 @@ Etapa 3 — testes de isolamento RLS:
 6. Usuário autenticado sem vínculo não acessa dados de domínio.
 7. Anônimo não acessa dados de saúde.
 8. Operações administrativas de Auth permanecem nas Edge Functions.
+### 06/12/2026 — Fase 1.4, bloco 2
+
+SEG-002/003/004: migrations 20261206162947_phase_1_4_patient_esf_scope e 20261206163007_phase_1_4_patient_insert_returning aplicadas. Validação de doutor ativo e vínculo na criação/edição inclusive admin; created_by autenticado no INSERT; proteção de escopo para não-admin; UPDATE ESF somente admin/gestor. SELECT de pacientes usa dados da linha para suportar INSERT RETURNING. Doutor pode criar para si na própria ESF, não editar ESF. 20 cenários SQL com rollback passaram após correção de INSERT RETURNING. Pendentes SEG-005/008, regressão integrada, HTTP/UI/build. Fase 1.5 não iniciada.
