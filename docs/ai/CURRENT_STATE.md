@@ -321,3 +321,6 @@ SQL rollback aprovado: INSERT paciente pelo doutor negado; admin desativa pacien
 
 ### 2.4.6/2.4.7 — Regressão complementar e roteiro
 CI 47698659690 aprovado (10 verificações cadastrais); deploy 47698659671 aprovado. SQL rollback: UPDATE/DELETE de medicamentos e consultas inativos bloqueados (4 verificações), transferência gestor para HOMOL-B existente negada. 15/16 itens técnicos verificados; concorrência desativação/escrita clínica permanece pendente, sem garantia de serialização por RLS snapshot. Roteiro PHASE_2_4_HOMOLOGATION.md criado, não executado. Sem mudanças funcionais ou migrations.
+
+### 2.4.6 — Experimento de concorrência
+CI Patient concurrency criado em PostgreSQL descartável: protótipo de trigger BEFORE INSERT com SELECT FOR SHARE na linha do paciente, duas ordens de execução, sincronização por lock observável. Não aplicado ao Supabase; não reproduz RLS nem UPDATE/DELETE clínicos. Resultado CI pendente. Após validação, adaptar proteção às duas tabelas e testar permissões e concorrência antes de concluir. Homologação manual pendente.
