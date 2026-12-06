@@ -261,3 +261,6 @@ Deploy anterior 47686494608 aprovado. Cadastro admin via manage-staff-user, excl
 
 ### 2.2.3 — Status administrativo
 Migration 20261206185315 aplicada. Trigger preserva guard anterior, bloqueia alteração de papel via cliente e autodesativação; bloqueia linha do admin executor NOWAIT para impedir desativações recíprocas concorrentes. Proteção vale para clientes authenticated/anon, não manutenção privilegiada. SQL rollback aprovado: autodesativação, desativação/reativação de outro, alteração de papel, último admin, gestor. Concorrência real e sessão aberta ainda pendentes. UI com confirmação, sem botão próprio, retorno confirmado. Build pendente. Cadastro anterior CI e deploy aprovados (47686919271/47686919282).
+
+### 2.2.4 — Auditoria de mutações
+Migration 20261206185620 aplicada; activity_log com RLS, SELECT apenas admin ativo, sem escrita cliente/service_role, trigger privado registra profiles/esfs/patients/esf_members, metadados mínimos, sem snapshots. Actor auth.uid() nulo em operações de serviço; não atribuir por suposição. UI últimas 100 operações, erro e vazio explícitos. SQL rollback aprovado para status, autoria, bloqueio insert/delete e leitura gestor. Advisor sem novos achados. Sem retroatividade, sem auditoria de leitura ou Auth, atribuição de Edge Functions e retenção pendentes. Deploy anterior 47688040704 aprovado; novo build pendente.
