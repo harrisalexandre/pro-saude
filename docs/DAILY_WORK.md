@@ -244,3 +244,6 @@ Regras 2.4 aprovadas pelo responsável: desativação em vez de exclusão, hist�
 
 ### 2.4.2 — Telefone e CI
 Deploy 47697435743 aprovado. Migration 20261206202624 aplicada e versionada, zero telefones incompatíveis antes da alteração. Constraint permite vazio/nulo ou 10–15 dígitos com pontuação usual. CI isolado aplica migrations reais e testa sete verificações básicas, sem dados reais; execução pendente. CPF válido/duplicado e regressão RLS ainda pendentes. Advisor sem novos achados.
+
+### 2.4.3 — Organização dos pacientes
+CI Patient validation 47697697238 e deploy 47697697322 aprovados. Sete verificações básicas em PostgreSQL isolado; CPF válido/duplicado e RLS ainda pendentes. Componente PatientDirectory compartilhado admin/gestor: métricas, busca, filtros situação/ESF/responsável e detalhes cadastrais. Admin mantém busca global e exclusão preexistente até 2.4.4; gestor sem exclusão. Sem mudanças de schema ou permissões. Build e teste navegador pendentes.
