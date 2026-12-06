@@ -1,0 +1,40 @@
+name: Caregiver link validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/caregiver-link-validation.sql'
+      - 'supabase/migrations/*phase_2_6_caregiver*.sql'
+      - '.github/workflows/caregiver-link-validation.yml'
+permissions:
+  contents: read
+jobs:
+  concurrency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: isolated-test-only
+          POSTGRES_DB: regression
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d regression"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated-test-only
+      PGDATABASE: regression
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test actual validation migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -f tests/caregiver-link-validation.sql

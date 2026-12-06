@@ -17,3 +17,6 @@ Responsável aprovou papel caregiver, vínculo múltiplo por paciente, convite p
 
 ### 2.6.2 — Integridade de vínculos
 Migration 20261206233326: trigger exige criação pending por perfil ativo admin/esf, cuidador ativo, identidade e histórico imutáveis, impede reabertura e DELETE, valida cronologia. SQL rollback 2/2 negativos (doutor como cuidador, criação direta active). Total 8 verificações incluindo 6 de catálogo. Sem contas novas. Testes positivos, duplicidade, revogação e concorrência pendentes. Escopo do gestor, identidade do ator, prova de autorização e aceite serão impostos na API; trigger não comprova consentimento. Revogação permitida mesmo se cuidador inativo. Exclusão privilegiada para retenção exigirá procedimento específico.
+
+### 2.6.2 — CI integridade de vínculos
+Workflow PostgreSQL 15 descartável aplica ambas migrations reais e testa criação, duplicidade, múltiplos pacientes, ativação sem autorização, cronologia, ativação legítima, reversão, identidade, histórico, revogação com conta inativa, reabertura, exclusão, novo vínculo com conta inativa e nova autorização após revogação. Resultado pendente. Schema mínimo, sem Auth real, sem concorrência ou API. Nenhuma alteração no banco principal.
