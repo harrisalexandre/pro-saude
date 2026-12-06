@@ -339,3 +339,6 @@ MedicationList integrado aos detalhes do paciente nos três painéis. Leitura, f
 
 ### 2.5.3 — Horários diários
 Deploy 47700194105 aprovado. Zero medicamentos existentes antes da migration 20261206205330. schedules JSONB array de strings HH:mm únicas, vazio permitido; constraint valida formato e nome não vazio. Oito verificações diretas da função aprovadas; DML autenticado e build novo pendentes. UI adiciona/remove horários explícitos, ordena e valida duplicidade, mostra horários em leitura. Frequência diária apenas, sem inferência, sem lembretes reais, fuso do paciente ainda não definido; não usar para entrega de notificações até definir fuso. Advisor sem novos achados.
+
+### 2.5.4 — Consultas
+Deploy horários 47700477705 aprovado. Migration 20261206205501 valida novo vínculo opcional de doutor ativo da ESF do paciente, preserva vínculo histórico inalterado. SQL rollback gestor 3/3 (válido, nulo, externo negado). AppointmentList integrado aos detalhes nos três painéis: agendar, editar/reagendar, confirmar, cancelar, realizar pelo responsável, filtros e erros. UI não edita estados finais; backend ainda não impõe todas transições. Data/hora usa fuso do dispositivo explicitamente, armazena ISO UTC. Lista de doutores limitada aos dados visíveis no painel. Build, DML horários e homologação pendentes. Concorrência de vínculo ainda pendente.
