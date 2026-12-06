@@ -38,3 +38,6 @@ Cadastro caregiver restrito ao admin, sem membership ESF; gestor cria vínculo p
 
 ### 2.6.3/2.6.4 — Painel e aceite/revogação
 Deploy anterior 47718044087 e regressão 47718044173 aprovados. Rota caregiver usa Shell, lista RPC própria, seleção de vínculos ativos, aceite/recusa de convites autorizados e revogação própria, atualização e estados de erro. Sem acesso clínico. Convites internos, sem entrega por e-mail ou verificação de titularidade; demonstração fictícia. Build e homologação manual do novo painel pendentes. Próximo: RPCs clínicas mínimas e visualização de medicamentos/consultas.
+
+### 2.6.5 — Medicamentos e consultas do cuidador
+Deploy anterior 47718256115 aprovado. Migration 20261206234806 adiciona RPCs de leitura mínima, vínculo ativo próprio, perfil/paciente/ESF ativos; medicamentos ativos (nome/dose/forma/horários), consultas scheduled/confirmed (data/especialidade/local/status), sem notas ou escrita. Painel integrado com atualização e erro. Quatro verificações negativas SQL aprovadas (sem identidade e anon); teste positivo com vínculo real e revogação em sessão pendente. Consultas pendentes podem incluir datas passadas; horário exibido no fuso do dispositivo. Dados já exibidos permanecem até atualização, sem push de revogação. Build pendente. Demonstração com dados fictícios.
