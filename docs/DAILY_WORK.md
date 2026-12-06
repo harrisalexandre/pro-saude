@@ -70,3 +70,11 @@ Ao concluir uma etapa relevante:
 - Entrada reconhece callback de recuperação e preserva retorno ao login.
 - Pendente: validar URLs de redirecionamento no Supabase, envio real de e-mail, fluxo ponta a ponta e build em ambiente de deploy.
 - Testes de isolamento RLS seguem como próxima etapa após validação de Auth.
+
+## 06/12/2026 — Fase 1.3 (implementada, validação parcial)
+
+- SEG-001/009: migration `20261206150600_phase_1_3_profile_guard_and_grants` aplicada. Trigger protege identidade e campos administrativos; grants anônimos e TRUNCATE/TRIGGER/REFERENCES autenticados removidos nas seis tabelas; INSERT/DELETE de profiles autenticado removidos. RLS e UPDATE administrativo legítimo preservados.
+- SEG-015: manage-staff-user v3 ativa, JWT habilitado, rollback limitado à ESF criada pela própria operação e erros de limpeza verificados. Código versionado no repositório.
+- Validação: catálogo de privilégios e trigger conferidos; transação SQL com rollback testou atualização pessoal, bloqueio de role/active para usuário comum e atualização administrativa. Deploy e fonte v3 conferidos.
+- Pendente: teste HTTP/E2E de cadastro e falha induzida em homologação, build e regressão por persona. Advisor ainda aponta RPCs SECURITY DEFINER can_access_esf/can_access_patient e proteção de senhas vazadas desabilitada; não alterados nesta etapa para evitar ampliação de escopo.
+- Fase 1.4 não iniciada.

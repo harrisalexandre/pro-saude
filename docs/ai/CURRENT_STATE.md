@@ -129,3 +129,11 @@ Feature crítica só é concluída quando houver implementação, validação t�
 - **Atenção:** a validação de vínculo doutor/ESF no frontend não substitui uma restrição no backend para operações administrativas; revisar enforcement no banco antes de considerar CRUD plenamente validado.
 
 - 30/11/2026: painel admin reorganizado com navegação, dashboard derivado de registros existentes, pesquisa, equipe e tema local por usuário. Histórico limitado a cadastros existentes; auditoria completa, edição de perfil, notificações e testes build/E2E pendentes. Sem mudanças de schema ou RLS.
+
+## 06/12/2026 — Fase 1.3 (implementada, validação parcial)
+
+- SEG-001/009: migration `20261206150600_phase_1_3_profile_guard_and_grants` aplicada. Trigger protege identidade e campos administrativos; grants anônimos e TRUNCATE/TRIGGER/REFERENCES autenticados removidos nas seis tabelas; INSERT/DELETE de profiles autenticado removidos. RLS e UPDATE administrativo legítimo preservados.
+- SEG-015: manage-staff-user v3 ativa, JWT habilitado, rollback limitado à ESF criada pela própria operação e erros de limpeza verificados. Código versionado no repositório.
+- Validação: catálogo de privilégios e trigger conferidos; transação SQL com rollback testou atualização pessoal, bloqueio de role/active para usuário comum e atualização administrativa. Deploy e fonte v3 conferidos.
+- Pendente: teste HTTP/E2E de cadastro e falha induzida em homologação, build e regressão por persona. Advisor ainda aponta RPCs SECURITY DEFINER can_access_esf/can_access_patient e proteção de senhas vazadas desabilitada; não alterados nesta etapa para evitar ampliação de escopo.
+- Fase 1.4 não iniciada.
