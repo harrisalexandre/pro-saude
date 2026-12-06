@@ -48,3 +48,6 @@ Edição nome/telefone no admin e gestor, filtros status/ESF, detalhes e status 
 
 ### 2.3.3 — Transferência
 Migrations 20261206195844 e 20261206200057 aplicadas e versionadas: índice único de doutor, FK composta paciente/vínculo, trigger de identidade e destino ativo. Admin transfere via UPDATE único com origem esperada; UI bloqueia doutor com pacientes. SQL rollback confirmou transferência sem pacientes e bloqueio com pacientes (2/2). Auditoria existente registra destino; origem explícita, testes concorrentes, build e homologação ainda pendentes.
+
+### 2.3.3 — Auditoria de transferência
+Migration 20261206200257 aplicada e versionada. Histórico administrativo exibe origem e destino por nome (fallback UUID). SQL rollback confirmou gestor sem UPDATE, destino inativo bloqueado e auditoria com ator/origem/destino (3/3; acumulado transferência 5/5). Deploy anterior 47695040870 aprovado. Novo build, concorrência específica e homologação manual pendentes. Histórico anterior não retroativo.
