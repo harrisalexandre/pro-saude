@@ -213,3 +213,6 @@ Usuário confirmou painel Gestor A visível, mas relatou loading ao alternar gui
 
 ### Correção de regressão de renderização
 Identificada expressão profile.full_(name...) introduzida por substituição anterior em Shell; corrigida para profile.full_name com fallback e Row protegido contra nome ausente. Error boundary passa a oferecer logout local via Supabase e retorno ao login, com erro explícito em falha. Build anterior aprovado mas não detectou erro runtime. Novo deploy e reteste pendentes.
+
+### Reteste de interface e sessão
+Usuário confirmou funcionamento após commit b376fb1ef55f67a62ab3f6420453a144e34aa3f9. Retomada homologação gestores A/B; confirmação não equivale a teste HTTP ou validação individual de todos os cenários de recuperação de erro.
