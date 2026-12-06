@@ -381,3 +381,6 @@ Workflow PostgreSQL 15 descartável aplica ambas migrations reais e testa criaç
 
 ### 2.6.2 — Concorrência de vínculos
 CI 47717105689 e deploy 47717105586 aprovados; 14 cenários de ciclo de vida, total 22 verificações. Adicionados dois cenários concorrentes de criação duplicada, primeiro commit ou rollback, usando migrations reais em schema mínimo. Resultado pendente. Sem Auth real ou API; sincronização por advisory lock e janela de espera, não comprova todos os interleavings. Nenhuma alteração no Supabase principal.
+
+### 2.6.3 — Registro de autorização
+CI 47717243594 e deploy 47717243547 aprovados, 24 verificações acumuladas; 2.6.2 encerrada no escopo original. Migration 20261206233746 adiciona autor do registro, base paciente/representante, referência documental opaca (1–200 caracteres), autor da revogação, constraints e imutabilidade da evidência. Catálogo confirma constraints, advisor sem novos achados. Não constitui comprovação jurídica do consentimento; não armazenar documento ou dado sensível no campo referência. API, verificação de identidade, DML e atualização da suíte para nova migration pendentes. Nenhum acesso clínico liberado.
