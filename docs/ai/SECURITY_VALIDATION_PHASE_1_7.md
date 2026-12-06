@@ -1,0 +1,26 @@
+# Fase 1.7 — Validação geral (06/12/2026)
+Status: validação SQL e documentação executadas; homologação integrada pendente.
+## Evidências
+- 22 policies públicas, seis tabelas com RLS e grants restritos.
+- Regressão SQL com rollback: seis personas, duas ESFs, 18 verificações de contagem de pacientes/medicamentos/consultas, isolamento entre ESFs, reatribuição, bloqueio de exclusão por gestor, revogação do doutor anterior e acesso do novo doutor.
+- CI run 47677826502 e Pages 47677826398 aprovados; audit no limiar high, lockfile versionado.
+- Edge Functions v6/v5 e JWT conferidos na fase 1.6; simulação anterior v4 não equivale a HTTP atual.
+- Performance Advisor: quatro FKs sem índice e três índices sem uso; não alterar sem evidência de carga.
+## Matriz de achados
+SEG-001/009/015: implementação fase 1.3; rollback HTTP pendente.
+SEG-002/003/004/005/008: implementação fase 1.4 e regressão SQL aprovada.
+SEG-010/011/012: implementação fase 1.5; HTTP pendente.
+SEG-006: parcial, senha vazada desabilitada e painel final não confirmado.
+SEG-007: contador administrativo implementado e SQL aprovado; HTTP/concorrência pendentes.
+SEG-013: CI aprovado.
+SEG-014: relatório e roteiro publicados; definição original do achado não localizada na busca do repositório; não declarar resolução integral.
+## Roteiro manual obrigatório (somente dados fictícios)
+1. Login/logout e recuperação de senha por conta de teste; verificar redirects e entrega de e-mail.
+2. Admin: cadastrar ESF e doutor com senha válida; rejeitar senha de sete caracteres; validar vínculo e ausência de registros parciais.
+3. Gestores A/B: listar apenas própria ESF, cadastrar doutor próprio, negar cadastro externo por HTTP; reatribuir paciente A1 para A2.
+4. Doutores A1/A2/B1: verificar listas e detalhes antes/depois da reatribuição; negar acesso externo e exclusão de paciente.
+5. API: anônimo e token inválido negados; testar limite 429 em ambiente isolado, falha induzida de rollback e concorrência sem afetar usuários reais.
+6. UI: loading, erro e vazio distintos; testar desktop e mobile.
+7. Antes de dados reais: revisar Auth, SMTP, MFA, proteção de senhas vazadas, backup/restauração, auditoria de acesso, LGPD e resposta a incidentes.
+## Fila funcional
+CRUD pacientes/equipe, medicamentos, consultas, família/cuidador, experiência idoso, SOS, notificações e governança. Não confundir com conclusão da auditoria.
