@@ -11,13 +11,13 @@
     "agent:check": "npm run check"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.0",
-    "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "lucide-react": "^0.468.0",
-    "motion": "^12.23.24"
+    "@supabase/supabase-js": "2.120.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "0.468.0",
+    "motion": "12.43.0"
   },
   "devDependencies": {}
 }

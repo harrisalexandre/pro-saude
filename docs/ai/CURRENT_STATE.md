@@ -186,3 +186,7 @@ Workflow dependency-audit.yml publicado em main (852f5d85fbeee388a1dbc2435a89420
 ### Fase 1.6 — Resultado inicial SEG-013
 
 Run 47677438460 aprovado: npm ci, npm audit e build Vite 8.4.1 (2015 módulos). Artefato 15999835189 inspecionado: zero vulnerabilidades em todas as severidades, 60 dependências contabilizadas. Bundle JS 608,62 kB (aviso de tamanho, não falha). Lockfile gerado mas ainda não versionado; workflow passa a exportar JSON do lockfile nos logs para transferência verificável pelo conector. Sem mudança nas versões declaradas. Pendente versionamento e nova validação.
+
+### Fase 1.6 — Lockfile e versões fixas
+
+Run 47677637298 concluído com sucesso (auditoria no limiar high e build); deploy Pages 47677637301 aprovado. Lockfile recuperado integralmente dos logs JSON, versões diretas fixadas exatamente nas versões resolvidas e metadados raiz sincronizados. CI passa a exigir npm ci sem gerar lockfile. Nova execução pendente; testes HTTP reais e configurações finais do painel não confirmados.
