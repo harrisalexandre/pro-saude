@@ -1,0 +1,1 @@
+create unique index esf_members_one_doctor_unit on public.esf_members(user_id) where role='doctor';

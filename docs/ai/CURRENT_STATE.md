@@ -279,3 +279,6 @@ Migrations 20261206191626 e 20261206191807 aplicadas e versionadas. Helpers veri
 
 ### 2.3.2 — Doutores
 Edição nome/telefone no admin e gestor, filtros status/ESF, detalhes e status no admin. Migration 20261206193633 permite UPDATE de doutor da própria ESF ativa; guard existente protege campos administrativos. SQL rollback 4/4: edição própria, isolamento, status e role bloqueados. Build e homologação pendentes; transferência na 2.3.3.
+
+### 2.3.3 — Transferência
+Migrations 20261206195844 e 20261206200057 aplicadas e versionadas: índice único de doutor, FK composta paciente/vínculo, trigger de identidade e destino ativo. Admin transfere via UPDATE único com origem esperada; UI bloqueia doutor com pacientes. SQL rollback confirmou transferência sem pacientes e bloqueio com pacientes (2/2). Auditoria existente registra destino; origem explícita, testes concorrentes, build e homologação ainda pendentes.
