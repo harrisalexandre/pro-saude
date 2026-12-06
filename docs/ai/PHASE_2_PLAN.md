@@ -21,3 +21,6 @@ Implementada edição de nome e telefone do admin em Configurações, atualizaç
 
 ### 2.2.2 — Edição da equipe administrativa
 Deploy 47685894317 aprovado para 2.2.1; homologação manual pendente. Usuário aprovou gestão de administradores sem exclusão permanente, com proteção contra autodesativação e último admin. Consulta confirmou sete admins ativos e policy de update admin existente. Implementada edição de nome/telefone de administradores, filtro role=admin, confirmação de retorno, atualização do próprio perfil quando aplicável. Sem mudança de grants, RLS ou Auth. Cadastro e status ainda pendentes; não expor status antes de proteção transacional no banco. Build e testes manuais pendentes.
+
+### 2.2.2 — Cadastro administrativo
+Deploy anterior 47686494608 aprovado. Cadastro admin via manage-staff-user, exclusivamente admin ativo, sem vínculo ESF, validação e rollback existentes; legado continua doctor-only. Frontend Configurações + NOVO ADMINISTRADOR. Três cenários mock adicionais. Build, CI e homologação real pendentes. Sem criação de contas nesta rodada. Status e proteção transacional pendentes.

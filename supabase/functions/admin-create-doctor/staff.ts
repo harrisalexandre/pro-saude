@@ -29,7 +29,10 @@ export function handler(legacy = false) { return async (req: Request) => {
   for(const field of ["esf_name","code","address","phone"]) if(body[field]?.length>500) return json({error:"Campo muito longo: "+field},400);
   const kind=legacy?"doctor":body.kind;
   let esfId=body.esf_id||null;
-  if(kind==="esf"){
+  if(kind==="admin"){
+   if(caller.role!=="admin") return json({error:"Sem permissão para cadastrar administradores."},403);
+   esfId=null;
+  } else if(kind==="esf"){
    if(caller.role!=="admin") return json({error:"Apenas o administrador pode cadastrar ESFs."},403);
    if(!body.esf_name) return json({error:"Nome da ESF é obrigatório."},400);
   } else if(kind==="doctor"){
@@ -56,6 +59,9 @@ export function handler(legacy = false) { return async (req: Request) => {
     if(pe) throw pe;
     const {error:me}=await admin.from("esf_members").insert({esf_id:esfId,user_id:uid,role:"manager"});
     if(me) throw me;
+   }else if(kind==="admin"){
+    const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:"admin",phone:body.phone||null,active:true});
+    if(pe) throw pe;
    }else{
     const {error:pe}=await admin.from("profiles").insert({id:uid,full_name:body.full_name,role:"doctor",phone:body.phone||null,active:true});
     if(pe) throw pe;
