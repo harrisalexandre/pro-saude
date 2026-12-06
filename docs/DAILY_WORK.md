@@ -259,3 +259,6 @@ Deploy 47698280671 aprovado. SQL com rollback: doutor A1 UPDATE zero; gestor A d
 
 ### 2.4.6 — Regressão adicional
 SQL rollback aprovado: INSERT paciente pelo doutor negado; admin desativa paciente com doutor inativo preservando vínculo; admin transfere paciente para ESF ativa sem responsável; gestor não altera esf_id (teste com UUID inexistente, não destino válido); gestor insere medicamento e consulta em paciente ativo, mantém leitura após desativação, INSERT de ambos negado enquanto inativo, UPDATE medicamento após reativação aprovado. Teste CPF sintético válido/duplicado/checksum adicionado ao CI, resultado pendente. Concorrência e homologação pendentes. Sem novas migrations.
+
+### 2.4.6/2.4.7 — Regressão complementar e roteiro
+CI 47698659690 aprovado (10 verificações cadastrais); deploy 47698659671 aprovado. SQL rollback: UPDATE/DELETE de medicamentos e consultas inativos bloqueados (4 verificações), transferência gestor para HOMOL-B existente negada. 15/16 itens técnicos verificados; concorrência desativação/escrita clínica permanece pendente, sem garantia de serialização por RLS snapshot. Roteiro PHASE_2_4_HOMOLOGATION.md criado, não executado. Sem mudanças funcionais ou migrations.
