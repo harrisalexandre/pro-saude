@@ -42,3 +42,6 @@ Usuário aprovou avanço com ressalvas técnicas 2.2 e regras: ESF inativa bloqu
 
 ### 2.3.1 — Status ESF
 Migrations 20261206191626 e 20261206191807 aplicadas e versionadas. Helpers verificam ESF ativa para gestor/doutor e atribuição de paciente; admin preserva leitura. Guard protege status e campos administrativos contra gestor; DELETE ESF revogado de authenticated. Policies de escrita de medicamentos/consultas exigem ESF ativa inclusive admin. UI admin confirma desativação/reativação e verifica retorno. SQL rollback: 9/9 regressão inicial e 7/7 autorização clínica, isolamento A/B e reativação. Sem alteração permanente de cadastros. Build e homologação manual pendentes. Ainda revisar concorrência, vínculos diretos e exclusão de pacientes na etapa de integração; não declarar proteção universal. Ressalvas 2.2 mantidas.
+
+### 2.3.2 — Doutores
+Edição nome/telefone no admin e gestor, filtros status/ESF, detalhes e status no admin. Migration 20261206193633 permite UPDATE de doutor da própria ESF ativa; guard existente protege campos administrativos. SQL rollback 4/4: edição própria, isolamento, status e role bloqueados. Build e homologação pendentes; transferência na 2.3.3.
