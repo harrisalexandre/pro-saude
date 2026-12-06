@@ -312,3 +312,6 @@ Deploy 47697830419 aprovado. Migration 20261206203030 aplicada e versionada: rev
 
 ### 2.4.4/2.4.5 — Continuidade e painel médico
 Deploy 47698124257 aprovado. Migration 20261206203213 preserva vínculos existentes em atualização, valida alterações de vínculo, protege identidade e impede reativação em ESF inativa. Doutor utiliza diretório compartilhado somente leitura com busca, filtros, detalhes, métricas, carregamento e erro com retry. Sem alteração de registros. Testes DML e build pendentes.
+
+### 2.4.6 — Regressão inicial
+Deploy 47698280671 aprovado. SQL com rollback: doutor A1 UPDATE zero; gestor A desativa 2; admin desativa 3; gestor A lê 2 inativos; helper de escrita clínica retorna zero após desativação e 2 após reativação, em comandos separados. CTE UPDATE+helper no mesmo comando observa snapshot anterior e não foi contabilizada como teste de bloqueio. Estado final 3 pacientes ativos, zero vínculos inválidos. Advisor segurança sem novos achados; performance 6 índices sem uso, preservados. Pendentes DML clínico real, INSERT doutor, transferência, vínculo inativo, CPF válido/duplicado, concorrência e homologação navegador.
