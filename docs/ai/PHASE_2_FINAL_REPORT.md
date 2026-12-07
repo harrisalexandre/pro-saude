@@ -24,3 +24,7 @@ P0: executar roteiro com dados fictícios, login/troca de conta, isolamento entr
 P1: retomar pendências da Fase 1 (MFA, SMTP, senhas comprometidas, sessões, concorrência, auditoria, privacidade e retenção); validar acessibilidade e fuso; definir critérios de produção.
 P2: avaliar entrega confiável de notificações e integrações externas somente após decisão de produto, consentimento e revisão de segurança.
 Nenhuma nova fase autorizada por este documento. Aprovação administrativa não substitui homologação.
+
+
+## Aprovação administrativa da Fase 2
+Responsável aprovou explicitamente o encerramento administrativo da Etapa 2.9 e da Fase 2 com as ressalvas do relatório final. Homologação funcional, preparação prática da demonstração e pendências de segurança permanecem abertas. Nenhuma autorização para produção ou dados reais. Próximo: execução do DEMO_RUNBOOK.md; nenhuma nova fase iniciada.
