@@ -39,3 +39,7 @@ Deploy 47723235061 aprovado. Revisão estática App, contrato staff.ts, Medicati
 
 ### 2.9.5–2.9.6 — Idoso, cuidador e isolamento
 Deploy 47723389447 aprovado. Revisão estática de CaregiverPanel, CaregiverClinical, ElderlyMedications e SOSPanel. Aceitação/revogação exige retorno UUID do vínculo conforme contrato manage_caregiver_link; falha de vínculo não exibe estado vazio ou painel clínico. Medicamentos do idoso atualizam ao retornar à aba. Catálogo Supabase: 13 tabelas public/private com RLS e sem SELECT anon; seis privadas sem SELECT/INSERT authenticated; 16 RPCs de idoso/cuidador/notificações/vínculos com invoker público, anon negado e authenticated permitido. Revisadas policies públicas e funções can_read_patient_row, can_access_patient, can_manage_medication, manage_caregiver_link. Sem alteração de banco. Isolamento funcional entre contas, concorrência e novo build pendentes; não equivale a auditoria integral. Próximo: acessibilidade e ambiente demonstrativo.
+
+
+### 2.9.7–2.9.8 — Consistência e preparação demonstrativa
+Deploy 47723747478 aprovado. CSS idoso: quebra de texto, espaçamento, padding responsivo e marca flexível. Consultas nos três componentes clínicos/cuidador exibidas em Brasília; filtro Hoje da agenda usa data de Brasília (UTC-03 atual). Formulário mantém entrada no fuso do dispositivo com aviso explícito para preservar contrato de gravação. Roteiro DEMO_RUNBOOK.md criado; nenhuma conta ou dado criado. Testes visuais, de fuso, execução do roteiro e novo build pendentes. Próximo: fechamento mediante aprovação.

@@ -10,3 +10,8 @@
 
 .elderly-area .elderly-action:disabled{opacity:.65;cursor:not-allowed}
 .elderly-area .elderly-content .elderly-content{padding:clamp(10px,3vw,20px)}
+
+.elderly-area .elderly-action{white-space:normal;overflow-wrap:anywhere;margin-block:4px}
+.elderly-content{padding:clamp(12px,3vw,20px)}
+.elderly-brand{flex-wrap:wrap}
+@media(max-width:360px){.elderly-area{padding:12px}.elderly-area .elderly-action{padding:12px}}
