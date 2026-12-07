@@ -453,3 +453,7 @@ Deploy 47722648518 aprovado. Migration 20261207002949 aplicada: my_notifications
 
 ### 2.8.9 — Revisão integrada
 Deploy 47722831059 aprovado. Revisão estática SOS/central: estado vazio explícito do SOS, falha da central não exibe carregamento indefinido, confirmação de encerramento esclarece que não comprova atendimento. Sete RPCs públicas verificadas: invoker, anon negado e authenticated permitido (21 verificações de catálogo). Advisor: seis INFO esperados em tabelas privadas sem policies e WARN preexistente de senha vazada. Sem alteração de banco. Roteiro PHASE_2_8_HOMOLOGATION.md criado; homologação funcional pendente e fechamento administrativo depende de aprovação. Novo build pendente. Dados fictícios apenas.
+
+
+### 2.9.1–2.9.2 — Integração geral
+Responsável aprovou encerramento administrativo 2.8 e transferência dos 15 cenários para 2.9. Deploy 47722962263 aprovado. Revisão estática App confirma cinco rotas, perfil ausente/inativo e papel desconhecido bloqueados; guard agora exige active===true e Shell caregiver recebe key de identidade como demais painéis. Inventário e fila em PHASE_2_9_PLAN.md. Sem alteração de banco. Testes de sessão e novo build pendentes. Próximo: revisão administrativa e clínica. Dados fictícios apenas.
