@@ -114,3 +114,7 @@ Deploy cadastro 47721208201 aprovado. Migration 20261207001725 aplicada: RPC eld
 
 ### 2.7 — Confirmação de tomada e interface
 Migration 20261207001857 aplicada; RPCs elderly_today_doses e elderly_confirm_dose, dia atual em America/Sao_Paulo, sem horários futuros, validação de propriedade e horários, locks e unicidade idempotente. Cinco verificações negativas/permissões aprovadas, advisor sem novos achados. Interface Meus medicamentos consulta prescrição e horários, confirmação explícita, atualização após resposta e a cada 30s em aba visível. Sem correção, registros de dias anteriores ou acesso de cuidador; testes positivos, concorrência, isolamento e build pendentes. Deploy anterior 47721457336 aprovado. Dados fictícios apenas.
+
+
+### 2.7 — Consultas do idoso
+Deploy medicamentos 47721643328 aprovado. Migration 20261207002014 aplicada: RPC elderly_appointments sem argumento de paciente, somente leitura, auth.uid e perfil/paciente/ESF ativos; retorna data, especialidade, local e status, sem notas internas. Quatro verificações técnicas aprovadas; advisor sem novos achados. Interface Minhas consultas separa próximos agendamentos e histórico, horário de Brasília, atualização manual, mensagens de erro e vazio. Sem alteração de agendamento. Testes positivos, isolamento e novo build pendentes; dados fictícios apenas.

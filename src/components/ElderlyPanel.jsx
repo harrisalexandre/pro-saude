@@ -1,3 +1,4 @@
+import ElderlyAppointments from "./ElderlyAppointments";
 import ElderlyMedications from "./ElderlyMedications";
 import React, {useState, useRef, useEffect} from "react";
 import "./elderly.css";
@@ -21,7 +22,7 @@ export default function ElderlyPanel({profile, sessionActions}) {
       <h1 ref={heading} tabIndex={-1}>{section || ("Olá, " + (profile.full_name || "seja bem-vindo"))}</h1>
       {section ? (
         <section className="elderly-content">
-          {section === "Meus medicamentos" ? <ElderlyMedications/> : section === "Meu perfil" ? <><p>Nome: {profile.full_name}</p><p>Telefone: {profile.phone || "Não informado"}</p></> :
+          {section === "Meus medicamentos" ? <ElderlyMedications/> : section === "Minhas consultas" ? <ElderlyAppointments/> : section === "Meu perfil" ? <><p>Nome: {profile.full_name}</p><p>Telefone: {profile.phone || "Não informado"}</p></> :
             <p>Esta função ainda não está disponível.</p>}
           <button className="elderly-action" type="button" onClick={() => setSection("")}>Voltar ao início</button>
         </section>
