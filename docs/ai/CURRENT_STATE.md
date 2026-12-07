@@ -441,3 +441,7 @@ Responsável aprovou fechamento administrativo 2.7 e transferência dos 13 teste
 
 ### 2.8.3–2.8.4 — Interface SOS e recebimento
 Migration 20261207002653 aplicada, RPCs elderly_open_sos e caregiver_open_sos com escopo auth.uid e vínculos ativos autorizados. Seis verificações negativas/grants aprovadas. SOSPanel integrado aos painéis, confirmação explícita, bloqueio de duplicidade, atualização a cada 10s em aba visível, aviso de ausência de garantia de atendimento e SAMU 192. Recebimento significa disponibilidade na lista, não confirmação humana. Sem push, confirmação ou encerramento ainda. Testes positivos e build pendentes. Dados fictícios apenas.
+
+
+### 2.8.5–2.8.6 — Ciclo SOS e base de notificações
+Deploy 47722504664 aprovado. Migration 20261207002815 aplicada: caregiver_change_sos valida vínculo ativo e transições pending→acknowledged→resolved com locks, autoria e horários servidor; caregiver_sos_history retorna até 100 encerrados autorizados. SOSPanel integra ações explícitas e histórico. Tabela privada notifications com RLS, destinatário, tipo, chave de evento única por destinatário e leitura. Ainda sem geração, entrega ou central de notificações. Sete verificações técnicas aprovadas; testes positivos, concorrência, advisor e novo build pendentes. Dados fictícios apenas.
