@@ -409,3 +409,7 @@ Deploy 2.6 47718572476 aprovado; implementação demonstrativa encerrada para co
 
 ### 2.7 — Painel inicial do idoso
 Painel independente, navegação por texto, foco visível, layout responsivo e reutilização da confirmação de saída/troca de conta. Rota elderly após verificação de perfil ativo. Perfil básico disponível; medicamentos, consultas, familiares e SOS explicitamente indisponíveis. Sem alterações de banco ou autorização clínica. Cadastro administrativo, build e homologação manual pendentes.
+
+
+### 2.7 — Cadastro administrativo do idoso
+Deploy do painel 47721032297 aprovado. Interface admin Acesso do idoso seleciona paciente e ESF ativos, identifica paciente pelo ID, envia kind elderly e nome derivado do paciente à função existente. Senha mantida somente em memória e limpa após tentativa. Bloqueio de envio simultâneo e confirmação explícita de sucesso. Associação única validada no backend; interface não consulta vínculos privados. Sem alteração de banco. Testes positivos, duplicidade, rollback, login e build novo pendentes; dados fictícios apenas.
