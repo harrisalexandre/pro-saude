@@ -437,3 +437,7 @@ Deploy familiares 47721912831 aprovado. Revisão estática de rota, cadastro, qu
 
 ### 2.8.1–2.8.2 — Fundação SOS
 Responsável aprovou fechamento administrativo 2.7 e transferência dos 13 testes manuais pendentes para 2.9; deploy 47722036502 aprovado. Migration 20261207002550 aplicada: tabela privada sos_requests com RLS, estados pending/acknowledged/resolved, restrições de consistência e índice único parcial por paciente aberto. RPC elderly_request_sos deriva paciente de auth.uid, exige perfil/paciente/ESF ativos e cuidador autorizado ativo para nova solicitação, serializa criação por paciente e reutiliza solicitação aberta. Seis verificações técnicas aprovadas; advisor INFO esperado sem policy e WARN preexistente senha vazada. Sem interface, entrega, confirmação ou encerramento ainda. Testes positivos e concorrência pendentes. Dados fictícios apenas; SOS não substitui serviços de emergência.
+
+
+### 2.8.3–2.8.4 — Interface SOS e recebimento
+Migration 20261207002653 aplicada, RPCs elderly_open_sos e caregiver_open_sos com escopo auth.uid e vínculos ativos autorizados. Seis verificações negativas/grants aprovadas. SOSPanel integrado aos painéis, confirmação explícita, bloqueio de duplicidade, atualização a cada 10s em aba visível, aviso de ausência de garantia de atendimento e SAMU 192. Recebimento significa disponibilidade na lista, não confirmação humana. Sem push, confirmação ou encerramento ainda. Testes positivos e build pendentes. Dados fictícios apenas.

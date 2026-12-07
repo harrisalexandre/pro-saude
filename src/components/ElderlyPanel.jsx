@@ -1,3 +1,4 @@
+import {ElderlySOS} from "./SOSPanel";
 import ElderlyCaregivers from "./ElderlyCaregivers";
 import ElderlyAppointments from "./ElderlyAppointments";
 import ElderlyMedications from "./ElderlyMedications";
@@ -34,7 +35,7 @@ export default function ElderlyPanel({profile, sessionActions}) {
             {sections.map(name => <button className="elderly-action" type="button" key={name} onClick={() => setSection(name)}>{name}</button>)}
           </nav>
           <section className="elderly-content">
-            <h2>SOS</h2><p>Solicitação de ajuda ainda indisponível. Este aplicativo não substitui serviços de emergência.</p>
+            <ElderlySOS/>
           </section>
         </>
       )}
