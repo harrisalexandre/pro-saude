@@ -1,3 +1,4 @@
+import NotificationCenter from "./NotificationCenter";
 import {ElderlySOS} from "./SOSPanel";
 import ElderlyCaregivers from "./ElderlyCaregivers";
 import ElderlyAppointments from "./ElderlyAppointments";
@@ -39,6 +40,7 @@ export default function ElderlyPanel({profile, sessionActions}) {
           </section>
         </>
       )}
+      <section className="elderly-content"><NotificationCenter key={profile.id} elderly/></section>
       <footer className="elderly-session">{sessionActions}</footer>
     </main>
   );
