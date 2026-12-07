@@ -1,3 +1,4 @@
+import {confirmAction} from "./ConfirmDialog";
 import React,{useEffect,useRef,useState} from "react";
 import {supabase} from "../supabase";
 const dayFormat = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short"});
@@ -18,7 +19,7 @@ export default function ElderlyMedications(){
  async function confirm(m,d){
   if(lock.current||!d.can_confirm)return;
   if(dayFormat.format(new Date(d.scheduled_at))!==dayFormat.format(new Date())){await load();return;}
-  if(!window.confirm("Você confirma que tomou "+m.name+" referente ao dia "+dayFormat.format(new Date(d.scheduled_at))+", horário "+format.format(new Date(d.scheduled_at))+"?"))return;
+  if(!await confirmAction("Você confirma que tomou "+m.name+" referente ao dia "+dayFormat.format(new Date(d.scheduled_at))+", horário "+format.format(new Date(d.scheduled_at))+"?"))return;
   lock.current=true;setBusy(true);setNotice("");setError("");
   try{
    const r=await supabase.rpc("elderly_confirm_dose",{target_medication:m.id,target_time:d.scheduled_at});

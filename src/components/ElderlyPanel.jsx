@@ -24,7 +24,7 @@ export default function ElderlyPanel({profile, sessionActions}) {
       </header>
       <h1 ref={heading} tabIndex={-1}>{section || ("Olá, " + (profile.full_name || "seja bem-vindo"))}</h1>
       {section ? (
-        <section className="elderly-content">
+        <section key={section} className="elderly-content pp-enter">
           {section === "Meus medicamentos" ? <ElderlyMedications/> : section === "Minhas consultas" ? <ElderlyAppointments/> : section === "Meus familiares" ? <ElderlyCaregivers/> : section === "Meu perfil" ? <><p>Nome: {profile.full_name}</p><p>Telefone: {profile.phone || "Não informado"}</p></> :
             <p>Esta função ainda não está disponível.</p>}
           <button className="elderly-action" type="button" onClick={() => setSection("")}>Voltar ao início</button>

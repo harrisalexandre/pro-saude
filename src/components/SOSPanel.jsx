@@ -1,3 +1,4 @@
+import {confirmAction} from "./ConfirmDialog";
 import React,{useEffect,useRef,useState} from "react";
 import {supabase} from "../supabase";
 const fmt=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"});
@@ -19,7 +20,7 @@ export function ElderlySOS(){
  const lock=useRef(false),open=rows?.[0];
  async function request(){
   if(lock.current||open||!rows)return;
-  if(!window.confirm("Registrar pedido de ajuda para seus cuidadores no aplicativo?"))return;
+  if(!await confirmAction("Registrar pedido de ajuda para seus cuidadores no aplicativo?"))return;
   lock.current=true;setBusy(true);setNotice("");
   try{const r=await supabase.rpc("elderly_request_sos");if(r.error||!r.data?.length)throw Error("Falha");setNotice("Pedido registrado no aplicativo. Isso não garante atendimento.");}
   catch{setNotice("Não foi possível confirmar o registro. Verifique a situação e seus vínculos antes de tentar novamente.");}
@@ -39,7 +40,7 @@ export function CaregiverSOS(){
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const lock=useRef(false);
  async function change(s,operation){
-  if(lock.current||!window.confirm(operation==="acknowledge"?"Confirmar que você recebeu este pedido?":"Encerrar este pedido de ajuda? O encerramento não comprova atendimento."))return;
+  if(lock.current||!await confirmAction(operation==="acknowledge"?"Confirmar que você recebeu este pedido?":"Encerrar este pedido de ajuda? O encerramento não comprova atendimento."))return;
   lock.current=true;setBusy(true);setNotice("");
   try{const r=await supabase.rpc("caregiver_change_sos",{target_request:s.id,operation});if(r.error||r.data!==true)throw Error("Falha");setNotice(operation==="acknowledge"?"Recebimento confirmado.":"Pedido encerrado.");}
   catch{setNotice("Não foi possível confirmar a alteração. Confira a situação atual.")}
