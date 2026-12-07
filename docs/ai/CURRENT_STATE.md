@@ -425,3 +425,7 @@ Migration 20261207001857 aplicada; RPCs elderly_today_doses e elderly_confirm_do
 
 ### 2.7 — Consultas do idoso
 Deploy medicamentos 47721643328 aprovado. Migration 20261207002014 aplicada: RPC elderly_appointments sem argumento de paciente, somente leitura, auth.uid e perfil/paciente/ESF ativos; retorna data, especialidade, local e status, sem notas internas. Quatro verificações técnicas aprovadas; advisor sem novos achados. Interface Minhas consultas separa próximos agendamentos e histórico, horário de Brasília, atualização manual, mensagens de erro e vazio. Sem alteração de agendamento. Testes positivos, isolamento e novo build pendentes; dados fictícios apenas.
+
+
+### 2.7 — Familiares e cuidadores do idoso
+Deploy consultas 47721776291 aprovado. Migration 20261207002129 aplicada: RPC elderly_caregivers sem argumento de paciente, auth.uid e perfil/paciente/ESF ativos; somente vínculos ativos autorizados, aceitos, não revogados e cuidador ativo. Retorna ID do vínculo, nome e relacionamento; sem evidências administrativas ou contatos. Quatro verificações técnicas aprovadas; advisor sem novos achados. Interface Meus familiares com atualização manual, estados de carregamento, erro e vazio. Sem alteração de vínculo. Testes positivos, revogação, isolamento e novo build pendentes; dados fictícios apenas.
