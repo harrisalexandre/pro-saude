@@ -430,3 +430,7 @@ LogoutButton renderiza confirmação via portal no body, fora dos contextos de e
 
 ### Ampliação do painel cuidador
 Navegação acompanhamento, notificações, perfil somente leitura e configurações com tema local e rede autorizada. RPC caregiver_patient_snapshot valida caregiver_can_read e retorna doses diárias, rede ativa e últimos dez SOS. Migration 20261207131504 aplicada; anon negado, authenticated permitido e ausência de identidade rejeitada. Build e homologação pendentes.
+
+
+### Perfil e configurações de gestores e doutores
+Shell compartilhado inclui navegação para área de trabalho, perfil somente leitura e aparência claro/escuro persistida por conta no dispositivo. Conteúdo clínico existente permanece montado ao navegar. Sem mudanças de banco, Auth ou permissões. Deploy e validação visual pendentes.
