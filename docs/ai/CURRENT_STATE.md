@@ -469,3 +469,7 @@ Deploy 47723389447 aprovado. Revisão estática de CaregiverPanel, CaregiverClin
 
 ### 2.9.7–2.9.8 — Consistência e preparação demonstrativa
 Deploy 47723747478 aprovado. CSS idoso: quebra de texto, espaçamento, padding responsivo e marca flexível. Consultas nos três componentes clínicos/cuidador exibidas em Brasília; filtro Hoje da agenda usa data de Brasília (UTC-03 atual). Formulário mantém entrada no fuso do dispositivo com aviso explícito para preservar contrato de gravação. Roteiro DEMO_RUNBOOK.md criado; nenhuma conta ou dado criado. Testes visuais, de fuso, execução do roteiro e novo build pendentes. Próximo: fechamento mediante aprovação.
+
+
+### 2.9.9 — Consolidação final
+Deploy funcional 47723950554 confirmado success para d383f92. Relatório PHASE_2_FINAL_REPORT.md criado. Nove atividades de revisão/planejamento da 2.9 registradas; fechamento administrativo da 2.9/Fase 2 aguarda aprovação explícita. 141 entradas de roteiros pendentes ou dispensadas (com sobreposições); preparação real da demonstração e homologação pendentes. Sem alteração de código, banco ou contas. Próximo: aprovação e execução do DEMO_RUNBOOK.md com dados fictícios; nenhuma nova fase iniciada.
