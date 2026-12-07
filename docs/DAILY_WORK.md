@@ -370,3 +370,7 @@ Deploy medicamentos 47721643328 aprovado. Migration 20261207002014 aplicada: RPC
 
 ### 2.7 — Familiares e cuidadores do idoso
 Deploy consultas 47721776291 aprovado. Migration 20261207002129 aplicada: RPC elderly_caregivers sem argumento de paciente, auth.uid e perfil/paciente/ESF ativos; somente vínculos ativos autorizados, aceitos, não revogados e cuidador ativo. Retorna ID do vínculo, nome e relacionamento; sem evidências administrativas ou contatos. Quatro verificações técnicas aprovadas; advisor sem novos achados. Interface Meus familiares com atualização manual, estados de carregamento, erro e vazio. Sem alteração de vínculo. Testes positivos, revogação, isolamento e novo build pendentes; dados fictícios apenas.
+
+
+### 2.7 — Revisão integrada e homologação pendente
+Deploy familiares 47721912831 aprovado. Revisão estática de rota, cadastro, quatro seções e CSS: confirmação de dose agora mostra data e horário e recarrega se o dia exibido estiver desatualizado; lista de familiares atualiza a cada 30s em aba visível e ao retornar; estado desabilitado visível e padding responsivo. Sem alteração de banco. Roteiro PHASE_2_7_HOMOLOGATION.md criado; testes manuais e positivos não executados. Implementação funcional demonstrativa revisada, fechamento administrativo condicionado à aceitação das pendências. SOS permanece indisponível. Próximo: homologação ou aprovação explícita de adiamento para 2.9.

@@ -7,3 +7,6 @@
 .elderly-area .elderly-action{min-height:64px;padding:14px 20px;border:2px solid #205a48;border-radius:12px;background:#fff;color:#17352c;font:inherit;font-weight:700;cursor:pointer;width:100%}
 .elderly-area :focus-visible{outline:3px solid #174fc0;outline-offset:4px}
 .elderly-content{padding:20px;border:1px solid #a4bdb3;border-radius:12px;background:#fff;margin:20px 0}
+
+.elderly-area .elderly-action:disabled{opacity:.65;cursor:not-allowed}
+.elderly-area .elderly-content .elderly-content{padding:clamp(10px,3vw,20px)}

@@ -14,7 +14,7 @@ export default function ElderlyCaregivers(){
   }catch{if(id===generation.current)setError("Não foi possível consultar seus familiares e cuidadores. Tente atualizar.")}
   finally{if(id===generation.current)setLoading(false)}
  }
- useEffect(()=>{load();return()=>{generation.current++}},[]);
+ useEffect(()=>{load();const refresh=()=>{if(document.visibilityState==="visible")load()};const timer=setInterval(refresh,30000);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",refresh);generation.current++}},[]);
  return <div><p>Aqui estão os familiares e cuidadores com vínculo ativo e autorizado. Para solicitar alterações, procure sua equipe responsável.</p>
  <button className="elderly-action" type="button" disabled={loading} onClick={load}>Atualizar lista</button>
  {loading&&<p role="status">Carregando familiares e cuidadores…</p>}

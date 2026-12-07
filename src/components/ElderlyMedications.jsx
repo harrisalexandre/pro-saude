@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {supabase} from "../supabase";
+const dayFormat = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short"});
 const format = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"});
 export default function ElderlyMedications(){
  const [data,setData]=useState(null),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
@@ -16,7 +17,8 @@ export default function ElderlyMedications(){
  useEffect(()=>{load();const timer=setInterval(()=>{if(!lock.current&&document.visibilityState==="visible")load()},30000);return()=>{clearInterval(timer);generation.current++}},[]);
  async function confirm(m,d){
   if(lock.current||!d.can_confirm)return;
-  if(!window.confirm("Você confirma que tomou "+m.name+" referente ao horário "+format.format(new Date(d.scheduled_at))+"?"))return;
+  if(dayFormat.format(new Date(d.scheduled_at))!==dayFormat.format(new Date())){await load();return;}
+  if(!window.confirm("Você confirma que tomou "+m.name+" referente ao dia "+dayFormat.format(new Date(d.scheduled_at))+", horário "+format.format(new Date(d.scheduled_at))+"?"))return;
   lock.current=true;setBusy(true);setNotice("");setError("");
   try{
    const r=await supabase.rpc("elderly_confirm_dose",{target_medication:m.id,target_time:d.scheduled_at});
@@ -27,7 +29,7 @@ export default function ElderlyMedications(){
   finally{lock.current=false;setBusy(false)}
  }
  return <div>
-  <p>Horários de Brasília. Confirme somente se você realmente tomou o medicamento. Siga a prescrição da sua equipe de saúde.</p>
+  <p>Horários de Brasília. Os registros são do dia atual. Confirme somente se você realmente tomou o medicamento. Siga a prescrição da sua equipe de saúde.</p>
   <button className="elderly-action" type="button" disabled={busy} onClick={load}>Atualizar medicamentos</button>
   {notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}
   {!data&&!error&&<p role="status">Carregando medicamentos…</p>}

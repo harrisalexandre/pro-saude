@@ -34,6 +34,8 @@ Experiência mais densa para usuários autorizados:
 - `admin` — administração da rede;
 - `esf` — gestão de uma ESF;
 - `doctor` — profissional vinculado a uma ESF.
+- `caregiver` — familiar/cuidador com vínculo autorizado e aceito.
+- `elderly` — pessoa idosa com conta associada a um paciente.
 
 Autorização real é definida pelo backend/RLS, não pela interface.
 
