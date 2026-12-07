@@ -1,0 +1,11 @@
+create function private.caregiver_patient_snapshot(target_patient uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin
+ if not private.caregiver_can_read(target_patient) then raise exception 'Access denied' using errcode='42501'; end if;
+ return jsonb_build_object(
+ 'doses',coalesce((select jsonb_agg(jsonb_build_object('medication_id',m.id,'name',m.name,'dose',m.dose,'scheduled_at',s.at,'recorded_at',a.recorded_at,'due',s.at<=now()) order by s.at,m.id) from public.medications m cross join lateral jsonb_array_elements_text(m.schedules) h(value) cross join lateral (select ((now() at time zone 'America/Sao_Paulo')::date+h.value::time) at time zone 'America/Sao_Paulo' as at) s left join private.medication_administrations a on a.medication_id=m.id and a.patient_id=m.patient_id and a.scheduled_at=s.at where m.patient_id=target_patient and m.active),'[]'::jsonb),
+ 'caregivers',coalesce((select jsonb_agg(jsonb_build_object('id',l.id,'name',p.full_name,'relationship',l.relationship,'self',p.id=auth.uid()) order by p.full_name) from private.caregiver_links l join public.profiles p on p.id=l.caregiver_id and p.active and p.role='caregiver' where l.patient_id=target_patient and l.status='active' and l.authorized_at is not null and l.accepted_at is not null and l.revoked_at is null),'[]'::jsonb),
+ 'sos',coalesce((select jsonb_agg(to_jsonb(s) order by s.created_at desc) from (select id,status,created_at,acknowledged_at,resolved_at from private.sos_requests where patient_id=target_patient order by created_at desc limit 10) s),'[]'::jsonb));
+end $$;
+create function public.caregiver_patient_snapshot(target_patient uuid) returns jsonb language sql stable security invoker set search_path='' as $$ select private.caregiver_patient_snapshot(target_patient) $$;
+revoke all on function private.caregiver_patient_snapshot(uuid),public.caregiver_patient_snapshot(uuid) from public,anon,authenticated;
+grant execute on function private.caregiver_patient_snapshot(uuid),public.caregiver_patient_snapshot(uuid) to authenticated;

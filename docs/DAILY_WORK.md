@@ -426,3 +426,7 @@ Confirmações nativas substituídas nos componentes revisados por dialog própr
 
 ### Correção de sobreposição na troca de conta
 LogoutButton renderiza confirmação via portal no body, fora dos contextos de empilhamento dos painéis; animações de entrada não retêm transform após conclusão. Sem mudanças de autenticação ou banco. Build e teste visual a verificar.
+
+
+### Ampliação do painel cuidador
+Navegação acompanhamento, notificações, perfil somente leitura e configurações com tema local e rede autorizada. RPC caregiver_patient_snapshot valida caregiver_can_read e retorna doses diárias, rede ativa e últimos dez SOS. Migration 20261207131504 aplicada; anon negado, authenticated permitido e ausência de identidade rejeitada. Build e homologação pendentes.

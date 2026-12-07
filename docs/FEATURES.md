@@ -142,3 +142,7 @@ Deploy 47722648518 aprovado. Migration 20261207002949 aplicada: my_notifications
 
 ## Inventário demonstrativo vigente — Fase 2.9
 Implementados, com homologação pendente: gestão administrativa e ESF, pacientes, medicamentos pelo doutor responsável, consultas no escopo, vínculos de cuidadores, área do idoso com confirmação de tomada, SOS interno e notificações sob demanda. Este inventário atualiza os estados históricos acima; não implica aprovação funcional nem produção.
+
+
+### Ampliação do painel cuidador
+Navegação acompanhamento, notificações, perfil somente leitura e configurações com tema local e rede autorizada. RPC caregiver_patient_snapshot valida caregiver_can_read e retorna doses diárias, rede ativa e últimos dez SOS. Migration 20261207131504 aplicada; anon negado, authenticated permitido e ausência de identidade rejeitada. Build e homologação pendentes.
