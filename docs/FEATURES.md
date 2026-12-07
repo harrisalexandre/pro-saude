@@ -98,3 +98,7 @@ Usuário aprovou avanço com ressalvas técnicas 2.2 e regras: ESF inativa bloqu
 
 ### 2.3.1 — Status ESF
 Migrations 20261206191626 e 20261206191807 aplicadas e versionadas. Helpers verificam ESF ativa para gestor/doutor e atribuição de paciente; admin preserva leitura. Guard protege status e campos administrativos contra gestor; DELETE ESF revogado de authenticated. Policies de escrita de medicamentos/consultas exigem ESF ativa inclusive admin. UI admin confirma desativação/reativação e verifica retorno. SQL rollback: 9/9 regressão inicial e 7/7 autorização clínica, isolamento A/B e reativação. Sem alteração permanente de cadastros. Build e homologação manual pendentes. Ainda revisar concorrência, vínculos diretos e exclusão de pacientes na etapa de integração; não declarar proteção universal. Ressalvas 2.2 mantidas.
+
+
+### 2.7 — Painel inicial do idoso
+Painel independente, navegação por texto, foco visível, layout responsivo e reutilização da confirmação de saída/troca de conta. Rota elderly após verificação de perfil ativo. Perfil básico disponível; medicamentos, consultas, familiares e SOS explicitamente indisponíveis. Sem alterações de banco ou autorização clínica. Cadastro administrativo, build e homologação manual pendentes.

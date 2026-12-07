@@ -405,3 +405,7 @@ Deploy 47718404389 e CI 47718404347 aprovados; CI legado não aplica todas as mi
 
 ### 2.7 — Identidade e associação de paciente
 Deploy 2.6 47718572476 aprovado; implementação demonstrativa encerrada para continuidade, homologação manual pendente. Migration 20261206235132 adiciona role elderly e associação privada 1:1 paciente/perfil, RPC service_role cria perfil e vínculo atomicamente após validar admin ativo, paciente e ESF ativos. Edge cadastro elderly somente admin, legado doctor-only. Nome do perfil vem do paciente. Decisão de implementação: uma conta por paciente, sem autoinscrição ou transferência de vínculo. Sem acesso clínico ou interface nesta rodada; cadastro via UI e testes positivos pendentes. Dados fictícios apenas.
+
+
+### 2.7 — Painel inicial do idoso
+Painel independente, navegação por texto, foco visível, layout responsivo e reutilização da confirmação de saída/troca de conta. Rota elderly após verificação de perfil ativo. Perfil básico disponível; medicamentos, consultas, familiares e SOS explicitamente indisponíveis. Sem alterações de banco ou autorização clínica. Cadastro administrativo, build e homologação manual pendentes.
