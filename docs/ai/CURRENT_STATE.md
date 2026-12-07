@@ -449,3 +449,7 @@ Deploy 47722504664 aprovado. Migration 20261207002815 aplicada: caregiver_change
 
 ### 2.8.7–2.8.8 — Central e lembretes internos
 Deploy 47722648518 aprovado. Migration 20261207002949 aplicada: my_notifications sincroniza eventos próprios autorizados e retorna até 100 registros genéricos; read_notification restringe leitura ao destinatário ativo. SOS pendente para cuidador autorizado e estados confirmado/encerrado para idoso; lembretes do idoso para doses de hoje já disponíveis para confirmação e consultas próximas 24h. Geração sob demanda, não cron/push; eventos intermediários podem não ser capturados, registros históricos genéricos permanecem após mudança de vínculo. Central integrada aos dois painéis com contagem, leitura e polling 30s. Cinco verificações técnicas aprovadas; positivos, advisor e build pendentes. Dados fictícios apenas.
+
+
+### 2.8.9 — Revisão integrada
+Deploy 47722831059 aprovado. Revisão estática SOS/central: estado vazio explícito do SOS, falha da central não exibe carregamento indefinido, confirmação de encerramento esclarece que não comprova atendimento. Sete RPCs públicas verificadas: invoker, anon negado e authenticated permitido (21 verificações de catálogo). Advisor: seis INFO esperados em tabelas privadas sem policies e WARN preexistente de senha vazada. Sem alteração de banco. Roteiro PHASE_2_8_HOMOLOGATION.md criado; homologação funcional pendente e fechamento administrativo depende de aprovação. Novo build pendente. Dados fictícios apenas.

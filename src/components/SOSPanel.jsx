@@ -27,6 +27,7 @@ export function ElderlySOS(){
  }
  return <><h2>SOS — Pedido de ajuda</h2><p>Este recurso não substitui serviços de emergência. Em emergência médica, ligue 192.</p><p>Os cuidadores precisam consultar o aplicativo. Não há garantia de atendimento.</p>
  {error&&<p role="alert">{error}</p>}{!rows&&!error&&<p role="status">Consultando pedidos…</p>}
+ {rows?.length===0&&<p role="status">Nenhum pedido de ajuda aberto.</p>}
  {open&&<p role="status">{status(open.status)} — {fmt.format(new Date(open.created_at))}</p>}
  {notice&&<p role="status">{notice}</p>}
  <button type="button" className="elderly-action" style={{background:"#a71919",color:"#fff"}} disabled={busy||!rows||!!open} onClick={request}>{busy?"Registrando…":"Solicitar ajuda (SOS)"}</button>
@@ -38,7 +39,7 @@ export function CaregiverSOS(){
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const lock=useRef(false);
  async function change(s,operation){
-  if(lock.current||!window.confirm(operation==="acknowledge"?"Confirmar que você recebeu este pedido?":"Encerrar este pedido de ajuda?"))return;
+  if(lock.current||!window.confirm(operation==="acknowledge"?"Confirmar que você recebeu este pedido?":"Encerrar este pedido de ajuda? O encerramento não comprova atendimento."))return;
   lock.current=true;setBusy(true);setNotice("");
   try{const r=await supabase.rpc("caregiver_change_sos",{target_request:s.id,operation});if(r.error||r.data!==true)throw Error("Falha");setNotice(operation==="acknowledge"?"Recebimento confirmado.":"Pedido encerrado.");}
   catch{setNotice("Não foi possível confirmar a alteração. Confira a situação atual.")}
