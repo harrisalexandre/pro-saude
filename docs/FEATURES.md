@@ -122,3 +122,7 @@ Deploy medicamentos 47721643328 aprovado. Migration 20261207002014 aplicada: RPC
 
 ### 2.7 — Familiares e cuidadores do idoso
 Deploy consultas 47721776291 aprovado. Migration 20261207002129 aplicada: RPC elderly_caregivers sem argumento de paciente, auth.uid e perfil/paciente/ESF ativos; somente vínculos ativos autorizados, aceitos, não revogados e cuidador ativo. Retorna ID do vínculo, nome e relacionamento; sem evidências administrativas ou contatos. Quatro verificações técnicas aprovadas; advisor sem novos achados. Interface Meus familiares com atualização manual, estados de carregamento, erro e vazio. Sem alteração de vínculo. Testes positivos, revogação, isolamento e novo build pendentes; dados fictícios apenas.
+
+
+### 2.8.1–2.8.2 — Fundação SOS
+Responsável aprovou fechamento administrativo 2.7 e transferência dos 13 testes manuais pendentes para 2.9; deploy 47722036502 aprovado. Migration 20261207002550 aplicada: tabela privada sos_requests com RLS, estados pending/acknowledged/resolved, restrições de consistência e índice único parcial por paciente aberto. RPC elderly_request_sos deriva paciente de auth.uid, exige perfil/paciente/ESF ativos e cuidador autorizado ativo para nova solicitação, serializa criação por paciente e reutiliza solicitação aberta. Seis verificações técnicas aprovadas; advisor INFO esperado sem policy e WARN preexistente senha vazada. Sem interface, entrega, confirmação ou encerramento ainda. Testes positivos e concorrência pendentes. Dados fictícios apenas; SOS não substitui serviços de emergência.
