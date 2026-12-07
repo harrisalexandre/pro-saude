@@ -489,3 +489,7 @@ Navegação acompanhamento, notificações, perfil somente leitura e configuraç
 
 ### Perfil e configurações de gestores e doutores
 Shell compartilhado inclui navegação para área de trabalho, perfil somente leitura e aparência claro/escuro persistida por conta no dispositivo. Conteúdo clínico existente permanece montado ao navegar. Sem mudanças de banco, Auth ou permissões. Deploy e validação visual pendentes.
+
+
+### Forma farmacêutica no cadastro clínico
+Seletor de formas comuns e opção Outra com texto livre, preservando valores legados na edição. Campo permanece opcional conforme contrato existente; sem mudanças de banco ou permissões. Validação visual pendente.
