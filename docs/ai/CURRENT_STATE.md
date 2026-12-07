@@ -477,3 +477,7 @@ Deploy funcional 47723950554 confirmado success para d383f92. Relatório PHASE_2
 
 ## Aprovação administrativa da Fase 2
 Responsável aprovou explicitamente o encerramento administrativo da Etapa 2.9 e da Fase 2 com as ressalvas do relatório final. Homologação funcional, preparação prática da demonstração e pendências de segurança permanecem abertas. Nenhuma autorização para produção ou dados reais. Próximo: execução do DEMO_RUNBOOK.md; nenhuma nova fase iniciada.
+
+
+### Correção de sobreposição na troca de conta
+LogoutButton renderiza confirmação via portal no body, fora dos contextos de empilhamento dos painéis; animações de entrada não retêm transform após conclusão. Sem mudanças de autenticação ou banco. Build e teste visual a verificar.

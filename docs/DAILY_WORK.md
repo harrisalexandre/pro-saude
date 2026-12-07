@@ -422,3 +422,7 @@ Responsável aprovou explicitamente o encerramento administrativo da Etapa 2.9 e
 
 ## Polish demonstrativo
 Confirmações nativas substituídas nos componentes revisados por dialog próprio; animação curta com movimento reduzido; atualização de vínculos e acompanhamento mantém conteúdo durante consulta. Sem alterações de banco. Validação visual e de teclado pendente.
+
+
+### Correção de sobreposição na troca de conta
+LogoutButton renderiza confirmação via portal no body, fora dos contextos de empilhamento dos painéis; animações de entrada não retêm transform após conclusão. Sem mudanças de autenticação ou banco. Build e teste visual a verificar.

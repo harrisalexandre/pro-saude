@@ -82,7 +82,7 @@
 
 
 /* Confirmação de encerramento de sessão */
-.logout-backdrop{z-index:100}
+.logout-backdrop{z-index:1000}
 .logout-modal{width:min(440px,100%);padding:26px}
 .logout-description{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
 .logout-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}
@@ -140,7 +140,7 @@
 
 /* Shared entrance motion and site confirmation dialog */
 @keyframes pp-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.pp-enter,.modal,.pp-confirm,.panel-card{animation:pp-enter 160ms ease-out both}
+.pp-enter,.modal,.pp-confirm,.panel-card{animation:pp-enter 160ms ease-out}
 .pp-confirm{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;width:min(440px,calc(100% - 32px));max-height:85vh;overflow:auto;box-shadow:var(--shadow);margin:auto}
 .pp-confirm::backdrop{background:rgba(18,60,45,.45);backdrop-filter:blur(4px)}
 .pp-confirm h2{margin-top:0}.pp-confirm p{font-size:1.1rem;line-height:1.5;overflow-wrap:anywhere}.pp-confirm button{min-height:48px}.pp-confirm button:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
