@@ -14,7 +14,7 @@ export default function ElderlyMedications(){
    setData({meds:m.data||[],doses:d.data||[]});setError("");
   }catch{if(id===generation.current){setData(null);setError("Não foi possível consultar seus medicamentos. Atualize para tentar novamente.");}}
  }
- useEffect(()=>{load();const timer=setInterval(()=>{if(!lock.current&&document.visibilityState==="visible")load()},30000);return()=>{clearInterval(timer);generation.current++}},[]);
+ useEffect(()=>{load();const refresh=()=>{if(!lock.current&&document.visibilityState==="visible")load()};const timer=setInterval(refresh,30000);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",refresh);generation.current++}},[]);
  async function confirm(m,d){
   if(lock.current||!d.can_confirm)return;
   if(dayFormat.format(new Date(d.scheduled_at))!==dayFormat.format(new Date())){await load();return;}
