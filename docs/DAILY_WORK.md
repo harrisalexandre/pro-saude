@@ -354,3 +354,7 @@ Painel independente, navegação por texto, foco visível, layout responsivo e r
 
 ### 2.7 — Cadastro administrativo do idoso
 Deploy do painel 47721032297 aprovado. Interface admin Acesso do idoso seleciona paciente e ESF ativos, identifica paciente pelo ID, envia kind elderly e nome derivado do paciente à função existente. Senha mantida somente em memória e limpa após tentativa. Bloqueio de envio simultâneo e confirmação explícita de sucesso. Associação única validada no backend; interface não consulta vínculos privados. Sem alteração de banco. Testes positivos, duplicidade, rollback, login e build novo pendentes; dados fictícios apenas.
+
+
+### 2.7 — Consulta de medicamentos e estrutura de administração
+Deploy cadastro 47721208201 aprovado. Migration 20261207001725 aplicada: RPC elderly_medications sem argumento de paciente, escopo auth.uid e perfil elderly/paciente/ESF/medicamento ativos; tabela privada medication_administrations com RLS sem policies, sem acesso direto autenticado, unicidade medicamento/horário. Seis verificações de catálogo e ausência de identidade aprovadas. Advisor INFO esperado para tabela privada sem policies e WARN preexistente de proteção de senha vazada. Nenhuma confirmação ou interface clínica nesta rodada. Fuso America/Sao_Paulo proposto para demonstração; validação de horário, consistência paciente/medicamento, registros atrasados e correções devem ser tratados antes de expor escrita. Testes positivos e isolamento pendentes. Dados fictícios apenas.
