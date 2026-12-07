@@ -31,3 +31,7 @@ Os números são entradas de roteiros, não testes únicos; podem sobrepor-se. N
 Deploy 47722962263 aprovado. App contém cinco rotas e fallback restrito. Guard exige perfil ativo explícito; Shell cuidador com key por perfil. Novo build e testes de sessão pendentes.
 ## Limites
 Sem dados reais, push, garantia de atendimento, ou autorização de produção. Pendências de segurança da Fase 1 permanecem.
+
+
+### 2.9.3–2.9.4 — Revisão administrativa e clínica
+Deploy 47723235061 aprovado. Revisão estática App, contrato staff.ts, MedicationList, AppointmentList e ClinicalAgenda. Cadastro admin/ESF exige ok:true e user.id antes de anunciar sucesso; escrita clínica exige perfil e paciente explicitamente ativos, criação desabilitada quando há erro de consulta (atualizar para recuperar). Sem alteração de regras clínicas, schema ou dados. Agenda mantém fuso do dispositivo, enquanto idoso usa Brasília; divergência documentada para revisão de consistência. Testes funcionais e novo build pendentes. Próximo: idoso/cuidador e isolamento.

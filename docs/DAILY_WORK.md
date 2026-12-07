@@ -398,3 +398,7 @@ Deploy 47722831059 aprovado. Revisão estática SOS/central: estado vazio explí
 
 ### 2.9.1–2.9.2 — Integração geral
 Responsável aprovou encerramento administrativo 2.8 e transferência dos 15 cenários para 2.9. Deploy 47722962263 aprovado. Revisão estática App confirma cinco rotas, perfil ausente/inativo e papel desconhecido bloqueados; guard agora exige active===true e Shell caregiver recebe key de identidade como demais painéis. Inventário e fila em PHASE_2_9_PLAN.md. Sem alteração de banco. Testes de sessão e novo build pendentes. Próximo: revisão administrativa e clínica. Dados fictícios apenas.
+
+
+### 2.9.3–2.9.4 — Revisão administrativa e clínica
+Deploy 47723235061 aprovado. Revisão estática App, contrato staff.ts, MedicationList, AppointmentList e ClinicalAgenda. Cadastro admin/ESF exige ok:true e user.id antes de anunciar sucesso; escrita clínica exige perfil e paciente explicitamente ativos, criação desabilitada quando há erro de consulta (atualizar para recuperar). Sem alteração de regras clínicas, schema ou dados. Agenda mantém fuso do dispositivo, enquanto idoso usa Brasília; divergência documentada para revisão de consistência. Testes funcionais e novo build pendentes. Próximo: idoso/cuidador e isolamento.
